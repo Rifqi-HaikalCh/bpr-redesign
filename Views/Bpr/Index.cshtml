@@ -1,0 +1,964 @@
+@using SHUNetMVC.Web.Models;
+@model BprIndexViewModel
+
+@{
+    ViewBag.Title = "BPR - Pra Pengusulan NBD";
+}
+
+<style>
+body {
+    background-color: #ffffff;
+}
+
+.classic-wrapper {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 12px;
+    color: #000;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 0 10px;
+}
+.classic-sidebar {
+    width: 320px;
+    background-color: transparent;
+    flex-shrink: 0;
+    transition: width 0.3s ease-in-out, min-width 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+}
+.classic-sidebar.is-drilldown {
+    min-width: 320px;
+    width: fit-content;
+    max-width: 55vw;
+}
+.classic-sidebar.collapsed {
+    width: 0 !important;
+    min-width: 0 !important;
+    opacity: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    overflow: hidden;
+}
+.classic-header-blue {
+    background-color: #4472C4;
+    color: #fff;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+}
+.cuc-card {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 11px;
+    color: #000;
+    overflow: hidden;
+}
+.cuc-card.border-green { border: 2px solid #8CC63F; }
+.cuc-card.border-orange { border: 2px solid #f59e0b; }
+
+.cuc-top {
+    display: flex;
+    padding: 8px 12px;
+}
+.cuc-step {
+    flex-grow: 1;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    padding-top: 4px;
+}
+.cuc-times-box {
+    text-align: right;
+    font-size: 10px;
+    line-height: 1.3;
+}
+
+
+.cuc-divider {
+    border-top: 1px solid #ddd;
+    margin: 0;
+}
+.cuc-blue-banner {
+    background-color: #4472C4;
+    color: #fff;
+    padding: 6px 8px;
+    font-weight: bold;
+    font-size: 12px;
+}
+.cuc-subtitle {
+    text-align: center;
+    padding: 6px;
+    color: #333;
+}
+
+.cuc-expanded-content {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    border-top: 1px solid transparent;
+    transition: max-height 0.4s ease-in-out, opacity 0.3s ease-in-out, border-color 0.4s ease;
+}
+.cuc-card:hover .cuc-expanded-content {
+    max-height: 500px;
+    opacity: 1;
+    border-top: 1px solid #ddd;
+}
+
+.cuc-files-head {
+    padding: 4px 8px;
+    color: #666;
+}
+.cuc-file-item {
+    padding: 4px 8px;
+    display: flex;
+    justify-content: space-between;
+}
+.cuc-file-name {
+    color: #0054a6;
+    max-width: 200px;
+}
+.cuc-dark-banner {
+    background-color: #3a63ad;
+    color: #fff;
+    padding: 4px 8px;
+    display: flex;
+    justify-content: space-between;
+}
+.cuc-progress {
+    padding: 4px 8px;
+}
+.cuc-comment {
+    text-align: center;
+    padding: 8px;
+    line-height: 1.4;
+}
+
+/* ══════════════════════════════════════════════
+   Hierarchy Tree — Vertical connector design
+   ══════════════════════════════════════════════ */
+.hierarchy-tree-scroll {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 660px;
+    padding-bottom: 8px;
+}
+.hierarchy-tree-scroll::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+}
+.hierarchy-tree-scroll::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+}
+.hierarchy-tree-scroll::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+.hierarchy-tree-scroll::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+.hierarchy-tree-container {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+    min-width: 100%;
+}
+
+/* ── Nested Hierarchy Tree CSS ── */
+.tc-root {
+    position: relative;
+}
+.tc-children {
+    padding-left: 48px;
+    position: relative;
+}
+.tc-node {
+    position: relative;
+    padding-top: 16px;
+}
+.tc-node::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #cbd5e1;
+}
+.tc-node:last-child::before {
+    bottom: auto;
+    height: 34px;
+}
+.tc-branch {
+    position: absolute;
+    left: -24px;
+    top: 22px;
+    width: 20px;
+    height: 12px;
+    border-bottom: 2px solid #cbd5e1;
+    border-left: 2px solid #cbd5e1;
+    border-bottom-left-radius: 12px;
+    box-sizing: border-box;
+}
+.tc-arrow-tip {
+    position: absolute;
+    left: -4px;
+    top: 34px;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 6px solid #cbd5e1;
+    z-index: 2;
+}
+.tc-card-area {
+    width: 290px;
+}
+.tc-card-area .cuc-card {
+    margin-bottom: 0 !important;
+}
+
+/* ── Parent / Root Card — elegant distinction ── */
+.cuc-card.is-root-parent {
+    border-left: 5px solid #4472C4 !important;
+    background: linear-gradient(135deg, #f8faff 0%, #ffffff 60%);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0,0,0,0.04);
+    position: relative;
+}
+.cuc-card.is-root-parent::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #4472C4, #6b9be8, #4472C4);
+    border-radius: 8px 8px 0 0;
+}
+.cuc-card.is-root-parent .cuc-top {
+    background: linear-gradient(135deg, #f0f5ff 0%, transparent 100%);
+}
+.cuc-card.is-root-parent .cuc-blue-banner {
+    background: linear-gradient(135deg, #4472C4, #3a63ad);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+}
+
+/* ── Ancestor Card — compact & muted ── */
+.cuc-card.is-ancestor {
+    opacity: 0.75;
+    transition: opacity 0.2s, box-shadow 0.2s;
+}
+.cuc-card.is-ancestor:hover {
+    opacity: 1;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* ── Selected / Active Card ── */
+.cuc-card.is-selected {
+    background: #ffffff;
+    transform: scale(1.02);
+    z-index: 10;
+    position: relative;
+}
+.cuc-card.border-green.is-selected {
+    box-shadow: 0 0 0 2px #8CC63F, 0 8px 20px rgba(140, 198, 63, 0.35);
+}
+.cuc-card.border-orange.is-selected {
+    box-shadow: 0 0 0 2px #f59e0b, 0 8px 20px rgba(245, 158, 11, 0.35);
+}
+
+#sidebar-roots {
+    display: block;
+}
+#sidebar-roots .cuc-card {
+    margin-bottom: 16px !important;
+}
+
+/* ── Children separator ── */
+.children-separator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+    padding: 0 4px;
+}
+.children-separator-line {
+    flex-grow: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #cbd5e1, transparent);
+}
+.children-separator-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
+
+@@keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateX(-8px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+.ht-node {
+    animation: fadeSlideIn 0.3s ease-out;
+}
+
+/* Level indicator chip */
+.level-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 9px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 4px;
+}
+
+/* ── Full Tree CSS ── */
+.bpr-tab-btn {
+    flex: 1;
+    background: transparent;
+    border: 1px solid #cbd5e1;
+    padding: 8px;
+    font-weight: 600;
+    color: #64748b;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+.bpr-tab-btn.active {
+    background: #4472C4;
+    color: #fff;
+    border-color: #4472C4;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.bpr-tab-btn:not(.active):hover {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.ft-card-container {
+    width: 290px;
+    padding-bottom: 12px;
+}
+.ft-card-container .cuc-card {
+    margin-bottom: 0 !important;
+}
+.ft-node-wrap {
+    position: relative;
+    padding-top: 16px;
+}
+.ft-children {
+    padding-left: 0;
+    position: relative;
+}
+.ft-children > .ft-node-wrap::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -12px;
+    width: 2px;
+    height: 22px;
+    background: #cbd5e1;
+    transform: translateX(-50%);
+}
+.ft-children > .ft-node-wrap::after {
+    display: none;
+}
+.ft-children > .ft-node-wrap > .ft-arrow {
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid #94a3b8;
+    border-bottom: none;
+    transform: translateX(-50%);
+    z-index: 1;
+    background: transparent;
+}
+.ft-children > .ft-node-wrap > .ft-arrow::after {
+    display: none;
+}
+
+/* ── Org Tree Layout CSS ── */
+.classic-sidebar.full-width-mode {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    border-right: none;
+}
+.org-tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    min-width: max-content;
+}
+.org-root {
+    position: relative;
+    padding-bottom: 20px;
+}
+.org-root::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 20px;
+    background: #cbd5e1;
+}
+.org-root.no-children::after {
+    display: none;
+}
+.org-branches {
+    display: flex;
+    justify-content: center;
+}
+.org-branch {
+    padding: 0 16px;
+    position: relative;
+    padding-top: 20px;
+}
+.org-branch::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: calc(50% + 1px);
+    left: 0;
+    height: 2px;
+    background: #cbd5e1;
+}
+.org-branch::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc(50% - 1px);
+    right: 0;
+    height: 2px;
+    background: #cbd5e1;
+}
+.org-branch-connector {
+    position: absolute;
+    top: 0;
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 20px;
+    background: #cbd5e1;
+}
+.org-branch:first-child::before { display: none; }
+.org-branch:last-child::after { display: none; }
+.org-branch:only-child::before,
+.org-branch:only-child::after { display: none; }
+
+.org-branch-content {
+    width: max-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+</style>
+
+<div style="padding: 10px 10px 0 10px; display: flex; align-items: center; gap: 12px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <button id="toggleSidebarBtn" type="button">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+    <span style="font-size: 13px; font-weight: 600; color: #374151;">
+        BPR — Pra Pengusulan NBD
+    </span>
+</div>
+
+<script id="all-transactions-data" type="application/json">
+    @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AllTransactions))
+</script>
+
+<div class="classic-wrapper" style="margin-top: 10px;">
+    
+    <div class="classic-sidebar" id="sidebarPanel">
+        <div class="sidebar-tabs" style="display: flex; gap: 8px; margin-bottom: 12px;">
+            <button id="tab-roots" class="bpr-tab-btn active"><i class="fa-solid fa-list-ul"></i> Root List</button>
+            <button id="tab-all" class="bpr-tab-btn"><i class="fa-solid fa-sitemap"></i> View All</button>
+        </div>
+        <div id="sidebar-roots" style="max-height: 700px; overflow-y: auto; padding-right: 4px;">
+            @foreach (var trx in Model.ParentTransactions)
+            {
+                var borderClass = trx.StatusTask.ToString() == "Done" ? "border-green" : "border-orange";
+                var bgClass = trx.StatusTask.ToString() == "Done" ? "bg-green" : "bg-orange";
+                <div class="cuc-card parent-btn @borderClass" data-id="@trx.TransactionId">
+                    
+                    <div class="cuc-top">
+                        <div class="cuc-step">@trx.Step</div>
+                        <div class="cuc-times-box">
+                            <span style="font-size: 9px; color: #888; font-weight: normal;">TX-ID: @trx.TransactionId</span><br/>
+                            Steps : @trx.Step<br/>
+                            Times : @trx.Times
+                        </div>
+                    </div>
+                    <div class="cuc-divider"></div>
+                    <div class="cuc-blue-banner">@trx.Title</div>
+                    <div class="cuc-subtitle">@trx.Description</div>
+
+                    <div class="cuc-expanded-content">
+                        <div class="cuc-comment">
+                            Comment :<br/>
+                            @(string.IsNullOrEmpty(trx.Comment) ? "-" : trx.Comment)
+                        </div>
+                        <div class="cuc-divider"></div>
+
+                        @if (trx.StatusTask == "Done")
+                        {
+                            <div class="cuc-dark-banner" style="display: block;">
+                                <div style="display: flex; flex-direction: column; gap: 8px;">
+                                    <div style="display: flex; align-items: flex-start; line-height: 1.3;">
+                                        <i class="fa-solid fa-user-check" style="margin-top: 2px; width: 16px; flex-shrink: 0; text-align: center;"></i>
+                                        <div style="flex-grow: 1; padding-left: 4px;">
+                                            <div style="font-weight: bold;">@(string.IsNullOrEmpty(trx.UpdatedBy) ? "Admin" : trx.UpdatedBy) - Validator</div>
+                                            <div style="font-size: 10px; color: #d1d5db; margin-top: 3px;">
+                                                <i class="fa-regular fa-clock" style="margin-right: 4px;"></i>CheckIn @(trx.CheckInDate.HasValue ? trx.CheckInDate.Value.ToString("dd MMM yyyy HH:mm", new System.Globalization.CultureInfo("id-ID")) : "-")
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div style="display: block; background-color: #fff; color: #000; padding: 6px 8px;">
+                                <div style="margin-bottom: 4px; font-weight: bold; font-size: 11px;">
+                                    <i class="fa-solid fa-forward" style="margin-right: 4px;"></i>Next Action :
+                                </div>
+                                <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 6px;">
+                                    @if (trx.NextActionUsers != null && trx.NextActionUsers.Count > 0)
+                                    {
+                                        @foreach (var user in trx.NextActionUsers)
+                                        {
+                                            <div style="display: flex; align-items: center; line-height: 1.3;">
+                                                <i class="fa-solid fa-user" style="width: 16px; flex-shrink: 0; text-align: center; font-size: 10px;"></i>
+                                                <span style="padding-left: 4px; font-size: 11px;">@user</span>
+                                            </div>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <div style="font-size: 10px; color: #999; font-style: italic;">Tidak ada user yang ditugaskan.</div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+        
+        <div id="sidebar-drilldown" style="display: none;">
+            <button id="btnBackToRoot" style="width: 100%; margin-bottom: 12px; padding: 8px; cursor: pointer; border: 1px solid #cbd5e1; border-radius: 6px; background: #f1f5f9; font-weight: bold; font-size: 12px; color: #334155; box-shadow: 0 1px 2px rgba(0,0,0,0.05); transition: background 0.2s;">
+                <i class="fa-solid fa-arrow-up"></i> Kembali ke Awal (Root)
+            </button>
+            <div class="hierarchy-tree-scroll">
+                <div id="hierarchy-tree" class="hierarchy-tree-container"></div>
+            </div>
+        </div>
+        
+        <div id="sidebar-all-tree" style="display: none; max-height: 700px; overflow-y: auto; padding-right: 4px;" class="hierarchy-tree-scroll">
+            <div id="full-hierarchy-container" class="ft-root-wrap" style="padding-bottom: 20px; width: max-content;"></div>
+        </div>
+    </div>
+
+    <div class="classic-detail-container" id="detail-container">
+        <div class="bpr-loader-overlay" id="detail-empty-state">
+            <i class="fa-regular fa-rectangle-list" style="font-size:2.8rem; color:#d1d5db;"></i>
+            <div style="color: #9ca3af; font-size: 0.9rem; font-weight: 500; margin-top: 8px;">
+                Pilih transaksi di panel kiri untuk melihat detail
+            </div>
+            <div style="color: #c9d1d9; font-size: 0.8rem;">Transaction detail will appear here</div>
+        </div>
+    </div>
+
+</div>
+
+@section scripts {
+    <script>
+    $(document).ready(function () {
+        $('#toggleSidebarBtn').kendoButton({
+            themeColor: 'base'
+        });
+        $('#toggleSidebarBtn').on('click', function() {
+            $('#sidebarPanel').toggleClass('collapsed');
+        });
+
+        var allTxData = [];
+        try {
+            allTxData = JSON.parse($('#all-transactions-data').html() || '[]');
+        } catch(e) {}
+
+        $('#tab-roots').on('click', function() {
+            if ($(this).hasClass('active')) return;
+            $('.bpr-tab-btn').removeClass('active');
+            $(this).addClass('active');
+            $('#sidebar-all-tree').hide();
+            $('#sidebar-drilldown').hide();
+            $('#sidebarPanel').removeClass('is-drilldown full-width-mode');
+            $('#detail-container').show();
+            $('#sidebar-roots').fadeIn(300);
+        });
+
+        $('#tab-all').on('click', function() {
+            if ($(this).hasClass('active')) return;
+            $('.bpr-tab-btn').removeClass('active');
+            $(this).addClass('active');
+            $('#sidebar-roots').hide();
+            $('#sidebar-drilldown').hide();
+            $('#detail-container').hide();
+            $('#sidebarPanel').addClass('full-width-mode');
+            renderFullTree();
+            $('#sidebar-all-tree').fadeIn(300);
+        });
+
+        function renderFullTree() {
+            var roots = allTxData.filter(function(x) { return x.PrevStatusId === 0; });
+            var html = '';
+            for (var i = 0; i < roots.length; i++) {
+                html += renderOrgTree(roots[i]);
+            }
+            $('#full-hierarchy-container').html(html);
+        }
+
+        function renderOrgTree(rootTrx) {
+            return '<div class="org-tree">' + renderOrgNode(rootTrx, 0, true) + '</div>';
+        }
+
+        function renderOrgNode(trx, level, isRoot) {
+            var children = allTxData.filter(function(x) { return x.PrevStatusId === trx.TransactionId; });
+            children.sort(function(a, b) { return a.TaskId - b.TaskId; });
+            
+            var html = '';
+            
+            html += '<div class="org-root ' + (children.length === 0 ? 'no-children' : '') + '">';
+            html += '<div class="ft-card-container" style="margin: 0 auto;">';
+            html += createCardHtml(trx, isRoot ? 'root' : 'child', level);
+            html += '</div></div>';
+            
+            if (children.length > 0) {
+                html += '<div class="org-branches">';
+                for (var i = 0; i < children.length; i++) {
+                    html += '<div class="org-branch">';
+                    html += '<div class="org-branch-connector"><div class="ht-arrow-tip"></div></div>';
+                    html += '<div class="org-branch-content">';
+                    html += renderOrgNode(children[i], level + 1, false);
+                    html += '</div>';
+                    html += '</div>';
+                }
+                html += '</div>';
+            }
+            
+            return html;
+        }
+
+        // ─── Click handler for any transaction card ───
+        $('#sidebarPanel').on('click', '.parent-btn', function (e) {
+            if ($(e.target).closest('.cuc-expanded-content').length > 0) return;
+
+            var txId = $(this).data('id');
+            var container = $('#detail-container');
+
+            $('.parent-btn').removeClass('active');
+            $(this).addClass('active');
+
+            // Show loading in detail panel
+            container.html(
+                '<div class="bpr-loader-overlay">'
+                    + '<i class="fa-solid fa-spinner fa-spin" style="font-size:2.2rem;color:#0054a6;"></i>'
+                    + '<div style="color:#6b7280;font-size:0.875rem;font-weight:500;margin-top:10px;">Memuat data transaksi...</div>'
+                + '</div>'
+            );
+
+            // Load detail panel
+            $.ajax({
+                url: '/Bpr/GetTransactionDetail',
+                type: 'GET',
+                data: { parentId: txId },
+                success: function (result) {
+                    container.html(result);
+                },
+                error: function (xhr) {
+                    container.html(
+                        '<div class="bpr-loader-overlay">'
+                            + '<i class="fa-solid fa-circle-exclamation" style="font-size:2.5rem;color:#ef4444;"></i>'
+                            + '<div style="color:#374151;font-size:0.9rem;font-weight:600;margin-top:8px;">Gagal memuat data</div>'
+                            + '<div style="color:#9ca3af;font-size:0.8rem;">Silakan pilih transaksi lain atau refresh halaman.</div>'
+                        + '</div>'
+                    );
+                }
+            });
+
+            // Load ancestor chain for sidebar hierarchy only if in Root tab
+            if ($('#tab-all').hasClass('active')) {
+                // If in View All mode, switch to Root mode + Drilldown mode
+                $('.bpr-tab-btn').removeClass('active');
+                $('#tab-roots').addClass('active');
+                
+                $('#sidebar-all-tree').hide();
+                $('#sidebar-roots').hide();
+                $('#sidebarPanel').removeClass('full-width-mode');
+                $('#detail-container').show();
+                
+                loadAncestorTree(txId);
+            } else if ($('#tab-roots').hasClass('active')) {
+                loadAncestorTree(txId);
+            }
+        });
+
+        // ─── Normalize Transaction Object (Handle Camel vs Pascal Casing) ───
+        function normalizeTrx(t) {
+            if (!t) return t;
+            return {
+                TransactionId: t.TransactionId !== undefined ? t.TransactionId : t.transactionId,
+                PrevStatusId: t.PrevStatusId !== undefined ? t.PrevStatusId : t.prevStatusId,
+                TaskId: t.TaskId !== undefined ? t.TaskId : t.taskId,
+                Title: t.Title !== undefined ? t.Title : t.title,
+                Description: t.Description !== undefined ? t.Description : t.description,
+                Step: t.Step !== undefined ? t.Step : t.step,
+                Times: t.Times !== undefined ? t.Times : t.times,
+                StatusTask: t.StatusTask !== undefined ? t.StatusTask : t.statusTask,
+                Comment: t.Comment !== undefined ? t.Comment : t.comment,
+                CheckInDate: t.CheckInDate !== undefined ? t.CheckInDate : t.checkInDate,
+                CompleteDate: t.CompleteDate !== undefined ? t.CompleteDate : t.completeDate,
+                UpdatedBy: t.UpdatedBy !== undefined ? t.UpdatedBy : t.updatedBy,
+                NextActionUsers: t.NextActionUsers !== undefined ? t.NextActionUsers : t.nextActionUsers
+            };
+        }
+
+        // ─── Load full ancestor hierarchy tree ───
+        function loadAncestorTree(txId) {
+            $.ajax({
+                url: '/Bpr/GetAncestorChain',
+                type: 'GET',
+                data: { transactionId: txId },
+                success: function (data) {
+                    var normAncestors = data.ancestors ? data.ancestors.map(normalizeTrx) : [];
+                    var normChildren = data.children ? data.children.map(normalizeTrx) : [];
+                    buildHierarchyTree(normAncestors, normChildren, txId);
+                    $('#sidebar-roots').hide();
+                    $('#sidebarPanel').addClass('is-drilldown');
+                    $('#sidebar-drilldown').fadeIn(300);
+                },
+                error: function () {
+                    console.error('Failed to load ancestor chain');
+                }
+            });
+        }
+
+        // ─── Build the visual hierarchy tree ───
+        function buildHierarchyTree(ancestors, children, selectedId) {
+            function buildNested(index) {
+                var html = '';
+                if (index >= ancestors.length) {
+                    if (children && children.length > 0) {
+                        html += '<div class="children-separator" style="margin-top: 12px; margin-bottom: 4px;">';
+                        html += '  <div class="children-separator-line"></div>';
+                        html += '  <span class="children-separator-label"><i class="fa-solid fa-code-branch" style="margin-right: 4px;"></i>' + children.length + ' Child</span>';
+                        html += '  <div class="children-separator-line"></div>';
+                        html += '</div>';
+
+                        for (var c = 0; c < children.length; c++) {
+                            html += '<div class="tc-node">';
+                            html += '  <div class="tc-branch"></div>';
+                            html += '  <div class="tc-arrow-tip"></div>';
+                            html += '  <div class="tc-card-area">';
+                            html += createCardHtml(children[c], 'child', ancestors.length);
+                            html += '  </div>';
+                            html += '</div>';
+                        }
+                    } else {
+                        html += '<div style="text-align: center; font-style: italic; color: #94a3b8; margin-top: 16px; font-size: 11px;">';
+                        html += '<i class="fa-solid fa-info-circle" style="margin-right: 4px;"></i>Tidak ada child transaksi.';
+                        html += '</div>';
+                    }
+                    return html;
+                }
+                
+                var trx = ancestors[index];
+                var isSelected = (trx.TransactionId === selectedId);
+                var cardType = (index === 0) ? 'root' : (isSelected ? 'selected' : 'ancestor');
+                
+                html += '<div class="' + (index === 0 ? 'tc-root' : 'tc-node') + '">';
+                if (index > 0) {
+                    html += '  <div class="tc-branch"></div>';
+                    html += '  <div class="tc-arrow-tip"></div>';
+                }
+                html += '  <div class="tc-card-area">';
+                html += createCardHtml(trx, cardType, index);
+                html += '  </div>';
+                
+                var inner = buildNested(index + 1);
+                if (inner) {
+                    html += '  <div class="tc-children">';
+                    html += inner;
+                    html += '  </div>';
+                }
+                
+                html += '</div>';
+                return html;
+            }
+            
+            $('#hierarchy-tree').html(buildNested(0));
+        }
+
+        // ─── Handle transactionDetailLoaded from partial view ───
+        $(document).on('transactionDetailLoaded', function(e, parentData, childrenData) {
+            if ($('#sidebar-drilldown').is(':hidden')) {
+                loadAncestorTree(parentData.TransactionId);
+            }
+        });
+
+        // ─── Back to root ───
+        $('#btnBackToRoot').on('click', function() {
+            $('#sidebar-drilldown').hide();
+            $('#sidebarPanel').removeClass('is-drilldown');
+            $('#sidebar-roots').fadeIn(300);
+            $('#detail-container').html(
+                '<div class="bpr-loader-overlay" id="detail-empty-state">'
+                    + '<i class="fa-regular fa-rectangle-list" style="font-size:2.8rem;color:#d1d5db;"></i>'
+                    + '<div style="color:#9ca3af;font-size:0.9rem;font-weight:500;margin-top:8px;">Pilih transaksi di panel kiri untuk melihat detail</div>'
+                    + '<div style="color:#c9d1d9;font-size:0.8rem;">Transaction detail will appear here</div>'
+                + '</div>'
+            );
+        });
+
+        // ─── Card HTML Builder ───
+        // cardType: 'root' | 'ancestor' | 'selected' | 'child'
+        function createCardHtml(trx, cardType, level) {
+            var isDone = trx.StatusTask === 0 || trx.StatusTask === "Done"; 
+            var borderClass = isDone ? "border-green" : "border-orange";
+            
+            var checkInDate = trx.CheckInDate ? new Date(trx.CheckInDate) : null;
+            var checkInStr = "-";
+            if (checkInDate) {
+                var months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agt", "Sep", "Okt", "Nov", "Des"];
+                var day = checkInDate.getDate().toString().padStart(2, '0');
+                var month = months[checkInDate.getMonth()];
+                var year = checkInDate.getFullYear();
+                var hours = checkInDate.getHours().toString().padStart(2, '0');
+                var mins = checkInDate.getMinutes().toString().padStart(2, '0');
+                checkInStr = day + " " + month + " " + year + " " + hours + ":" + mins;
+            }
+            
+            var updatedBy = trx.UpdatedBy ? trx.UpdatedBy : "Admin";
+            var comment = trx.Comment ? trx.Comment : "-";
+            var nextActionUsers = trx.NextActionUsers || [];
+
+            // Card type classes — NO border color override, preserve green/orange status
+            var typeClass = '';
+            if (cardType === 'root') {
+                typeClass = 'is-root-parent';
+            } else if (cardType === 'selected') {
+                typeClass = 'is-selected';
+            } else if (cardType === 'ancestor') {
+                typeClass = 'is-ancestor';
+            }
+
+            // Level chip
+            var levelChip = '<span class="level-chip"><i class="fa-solid fa-layer-group" style="font-size: 7px;"></i> L' + level + '</span>';
+
+            var bottomSection = "";
+            if (isDone) {
+                bottomSection = `
+                    <div class="cuc-dark-banner" style="display: block;">
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <div style="display: flex; align-items: flex-start; line-height: 1.3;">
+                                <i class="fa-solid fa-user-check" style="margin-top: 2px; width: 16px; flex-shrink: 0; text-align: center;"></i>
+                                <div style="flex-grow: 1; padding-left: 4px;">
+                                    <div style="font-weight: bold;">${updatedBy} - Validator</div>
+                                    <div style="font-size: 10px; color: #d1d5db; margin-top: 3px;">
+                                        <i class="fa-regular fa-clock" style="margin-right: 4px;"></i>CheckIn ${checkInStr}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+            } else {
+                var usersHtml = "";
+                if (nextActionUsers.length > 0) {
+                    for (var u = 0; u < nextActionUsers.length; u++) {
+                        usersHtml += `
+                            <div style="display: flex; align-items: center; line-height: 1.3;">
+                                <i class="fa-solid fa-user" style="width: 16px; flex-shrink: 0; text-align: center; font-size: 10px;"></i>
+                                <span style="padding-left: 4px; font-size: 11px;">${nextActionUsers[u]}</span>
+                            </div>`;
+                    }
+                } else {
+                    usersHtml = '<div style="font-size: 10px; color: #d1d5db; font-style: italic;">Tidak ada user yang ditugaskan.</div>';
+                }
+                bottomSection = `
+                    <div style="display: block; background-color: #fff; color: #000; padding: 6px 8px;">
+                        <div style="margin-bottom: 4px; font-weight: bold; font-size: 11px;">
+                            <i class="fa-solid fa-forward" style="margin-right: 4px;"></i>Next Action :
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 6px;">
+                            ${usersHtml}
+                        </div>
+                    </div>`;
+            }
+
+            return `
+            <div class="cuc-card parent-btn ${borderClass} ${typeClass}" data-id="${trx.TransactionId}">
+                <div class="cuc-top">
+                    <div class="cuc-step">${trx.Step}</div>
+                    <div class="cuc-times-box">
+                        <span style="font-size: 9px; color: #888; font-weight: normal;">TX-ID: ${trx.TransactionId}</span><br/>
+                        Steps : ${trx.Step} ${levelChip}<br/>
+                        Times : ${trx.Times}
+                    </div>
+                </div>
+                <div class="cuc-divider"></div>
+                <div class="cuc-blue-banner">${trx.Title}</div>
+                <div class="cuc-subtitle">${trx.Description}</div>
+
+                <div class="cuc-expanded-content">
+                    <div class="cuc-comment">
+                        Comment :<br/>
+                        ${comment}
+                    </div>
+                    <div class="cuc-divider"></div>
+                    ${bottomSection}
+                </div>
+            </div>`;
+        }
+    });
+
+    function goBack() {
+        if (window.history.length > 1) {
+            window.history.back();
+        } else {
+            window.location.href = '/Home';
+        }
+    }
+
+    </script>
+}
