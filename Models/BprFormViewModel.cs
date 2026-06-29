@@ -5,9 +5,13 @@ using System.Linq;
 namespace SHUNetMVC.Web.Models
 {
 
+    // View model untuk halaman utama index BPR, menyimpan list transaksi parent dan semua transaksi
     public class BprIndexViewModel
     {
+        // Menyimpan daftar transaksi utama (root)
         public List<BprTransaction> ParentTransactions { get; set; }
+        
+        // Menyimpan semua transaksi termasuk child untuk keperluan hierarchy
         public List<BprTransaction> AllTransactions { get; set; }
 
         public BprIndexViewModel()
@@ -17,11 +21,14 @@ namespace SHUNetMVC.Web.Models
         }
     }
 
+    // View model untuk detail transaksi BPR beserta child dan form section-nya
     public class BprDetailViewModel
     {
         public BprTransaction Parent { get; set; }
         public List<BprTransaction> Children { get; set; }
         public List<BprFormSection> FormSections { get; set; }
+        
+        // Menyimpan nilai inputan dari form
         public List<BprInputan> Inputans { get; set; }
 
         public BprDetailViewModel()
@@ -31,10 +38,14 @@ namespace SHUNetMVC.Web.Models
             Inputans     = new List<BprInputan>();
         }
     }
+    // Mewakili setiap bagian (section) pada form dinamis BPR
     public class BprFormSection
     {
         public string SectionName { get; set; }
         public int SectionOrder { get; set; }
+        public string HeaderColor { get; set; }
+        
+        // Kolom-kolom yang ada di dalam section ini
         public List<BprColumnDetail> Columns { get; set; }
 
         public BprFormSection()
@@ -43,11 +54,11 @@ namespace SHUNetMVC.Web.Models
         }
     }
 
+    // Model utama untuk data transaksi BPR
     public class BprTransaction
     {
         public int TransactionId { get; set; }
-
-        public int PrevStatusId { get; set; }
+        public int PrevStatusId { get; set; } // ID transaksi sebelumnya untuk tracking hirarki
 
         public int TaskId { get; set; }
         public string Title { get; set; }
@@ -61,7 +72,10 @@ namespace SHUNetMVC.Web.Models
         public string UpdatedBy { get; set; }
         public DateTime CreatedAt { get; set; }
         public List<string> NextActionUsers { get; set; }
+        public bool IsParallel { get; set; }
+        public bool IsParentTask { get; set; }
 
+        // Fungsi untuk mengambil kelas border berdasarkan status task
         public string GetStatusBorderClass()
         {
             switch (StatusTask?.ToLower())
@@ -72,7 +86,7 @@ namespace SHUNetMVC.Web.Models
             }
         }
 
-
+        // Fungsi untuk mengambil kelas badge dari UI berdasarkan status task
         public string GetStatusBadgeClass()
         {
             switch (StatusTask?.ToLower())
@@ -85,17 +99,28 @@ namespace SHUNetMVC.Web.Models
     }
 
 
+    // Model untuk menyimpan data hasil inputan dari form dinamis
     public class BprInputan
     {
-
         public int TransactionStatusId { get; set; }
         public int ColumnPropId { get; set; }
         public string ColumnProperty { get; set; }
         public string ColumnPropFormName { get; set; }
-        public string Value { get; set; }
+        public string Value { get; set; } // Nilai input yang diisi user
         public int Step { get; set; }
         public int Times { get; set; }
-        public int LineIndex { get; set; }
+        public int LineIndex { get; set; } // Index baris kalau inputannya berupa array/multiple line
+    }
+
+    public enum BprFieldType
+    {
+        Text,
+        Number,
+        Currency,
+        LongText,
+        RichText,
+        Dropdown,
+        File
     }
 
     public class BprColumnDetail
@@ -103,12 +128,18 @@ namespace SHUNetMVC.Web.Models
         public int ColumnPropId { get; set; }
         public string ColumnProperty { get; set; }
         public string ColumnPropFormName { get; set; }
-        public string ColumnPropType { get; set; }
+        
+        public BprFieldType DataType { get; set; }
+        public List<string> Options { get; set; } = new List<string>();
+        public bool IsArray { get; set; }
+        
         public string SectionName { get; set; }
         public int SectionOrder { get; set; }
-        public bool IsMultiLine { get; set; }
+        public string HeaderColor { get; set; }
         public int MaxLines { get; set; } = 99;
     }
+
+
 
     public class BprTaskMaster
     {

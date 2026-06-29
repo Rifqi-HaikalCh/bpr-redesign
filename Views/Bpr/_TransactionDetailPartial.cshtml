@@ -10,7 +10,8 @@
 <style>
 .bpr-detail-wrapper {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #333;
+    color: #334155;
+    font-size: 13px;
     padding: 20px;
     background-color: #f8fafc;
     border-radius: 8px;
@@ -28,7 +29,7 @@
     gap: 20px;
     background: #ffffff;
     border: 1px solid #e5e7eb;
-    border-top: 4px solid #0054a6; 
+    border-top: 4px solid #106DB6; 
     border-radius: 8px;
     padding: 20px;
     margin-bottom: 24px;
@@ -58,7 +59,7 @@
 
 .bpr-info-val--bold {
     font-weight: 700;
-    color: #0054a6;
+    color: #106DB6;
 }
 
 .bpr-info-val--muted {
@@ -79,7 +80,7 @@
 
 .bpr-badge-done {
     background-color: #ecfdf5;
-    color: #8CC63F;
+    color: #ABC437;
     padding: 6px 14px;
     border-radius: 20px;
     font-weight: 600;
@@ -90,7 +91,7 @@
     gap: 6px;
     box-shadow: 0 1px 2px rgba(0,0,0,0.05);
 }
-.bpr-badge-done i { color: #8CC63F; }
+.bpr-badge-done i { color: #ABC437; }
 
 .bpr-badge-progress {
     background-color: #fffbeb;
@@ -122,7 +123,7 @@
     background: #ffffff;
     color: #1e293b;
     margin: -24px -24px 24px -24px;
-    padding: 20px 24px;
+    padding: 16px 24px;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -130,9 +131,39 @@
     border-top-right-radius: 12px;
     border-bottom: 1px solid #f1f5f9;
 }
-.bpr-blk-title i {
-    color: #0054a6;
-    font-size: 18px;
+.bpr-btn-toggle {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+}
+.bpr-btn-toggle:hover {
+    background: #f8fafc;
+    color: #1e293b;
+    border-color: #94a3b8;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    transform: translateY(-1px);
+}
+.bpr-btn-toggle i {
+    background: transparent !important;
+    padding: 0 !important;
+    font-size: inherit !important;
+    color: inherit !important;
+    border-radius: 0 !important;
+}
+.bpr-blk-title > div > i, .bpr-blk-title > i {
+    color: #106DB6;
+    font-size: 20px;
     background: #f0f7ff;
     padding: 8px;
     border-radius: 8px;
@@ -141,7 +172,7 @@
 .bpr-pb-item-info {
     background: #f8fafc;
     border: none;
-    border-left: 4px solid #0054a6;
+    border-left: 4px solid #106DB6;
     border-radius: 8px;
     padding: 16px 20px;
     margin-bottom: 20px;
@@ -152,7 +183,7 @@
     box-shadow: 0 2px 8px rgba(0,0,0,0.02);
 }
 .bpr-pb-item-info strong {
-    color: #0054a6;
+    color: #106DB6;
 }
 .bpr-pb-item-info .desc {
     color: #64748b;
@@ -161,24 +192,46 @@
 .bpr-pb-item-info .sep { color: #cbd5e1; }
 
 .bpr-fg {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
     padding: 32px 24px;
     background: #ffffff;
 }
 
 .bpr-ff {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 24px;
 }
 
 .bpr-ff-lbl {
+    flex: 0 0 250px;
     font-weight: 600;
     font-size: 13px;
-    color: #334155;
+    color: #475569;
+    padding-top: 10px;
 }
+.bpr-ff-ctrl {
+    flex: 1;
+    font-size: 13px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+.bpr-ff-ctrl .k-widget,
+.bpr-ff-ctrl .k-dropdown,
+.bpr-ff-ctrl .k-numerictextbox,
+.bpr-ff-ctrl input.k-textbox,
+.bpr-ml-textarea,
+.bpr-fw {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+}
+
 .bpr-ff-req { color: #ef4444; margin-right: 4px; }
 
 .bpr-fw { width: 100%; }
@@ -193,7 +246,7 @@
     background: #ffffff;
 }
 .bpr-cur:focus-within {
-    border-color: #0054a6;
+    border-color: #106DB6;
     box-shadow: 0 0 0 3px rgba(0, 84, 166, 0.1);
 }
 .bpr-cur-pfx {
@@ -221,6 +274,67 @@
     color: #64748b;
     margin-left: 8px;
     font-style: italic;
+}
+
+.bpr-ml-lines {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+.bpr-ml-line {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    width: 100%;
+}
+.bpr-ml-num {
+    width: 24px;
+    font-weight: 600;
+    color: #64748b;
+    flex-shrink: 0;
+    padding-top: 10px;
+}
+.bpr-ml-input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    display: flex;
+}
+.bpr-ml-rm {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #ef4444;
+    cursor: pointer;
+    border-radius: 6px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+.bpr-ml-rm:hover {
+    background: #ef4444;
+    color: #ffffff;
+}
+.bpr-ml-textarea {
+    width: 100%;
+    min-height: 80px;
+    resize: vertical;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #334155;
+}
+.bpr-ml-textarea:focus {
+    outline: none;
+    border-color: #106DB6;
+    box-shadow: 0 0 0 3px rgba(0, 84, 166, 0.1);
 }
 
 .bpr-files-box {
@@ -251,7 +365,7 @@
 .bpr-file-link:hover {
     background: #f8fafc;
     border-color: #cbd5e1;
-    color: #0054a6;
+    color: #106DB6;
     transform: translateY(-2px);
     box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.05);
 }
@@ -267,7 +381,7 @@
     overflow: hidden;
 }
 .bpr-action-card.readonly {
-    border-left-color: #8CC63F;
+    border-left-color: #ABC437;
 }
 .bpr-action-card-hdr {
     background: #ffffff;
@@ -287,7 +401,7 @@
     border-radius: 8px;
 }
 .bpr-action-card.readonly .bpr-action-card-hdr i { 
-    color: #8CC63F;
+    color: #ABC437;
     background: #ecfdf5;
 }
 
@@ -305,7 +419,7 @@
 }
 .bpr-comment-ta:focus {
     outline: none;
-    border-color: #0054a6;
+    border-color: #106DB6;
     box-shadow: 0 0 0 3px rgba(0, 84, 166, 0.1);
 }
 .bpr-comment-ro {
@@ -339,7 +453,9 @@
 .bpr-detail-wrapper .k-grid td {
     border: none !important;
     border-bottom: 1px solid #f1f5f9 !important;
-    padding: 16px !important;
+    padding: 14px 16px !important;
+    font-size: 13px !important;
+    color: #334155 !important;
 }
 .bpr-detail-wrapper .k-grid tr:last-child td {
     border-bottom: none !important;
@@ -348,13 +464,13 @@
     border-bottom: 0 !important;
 }
 .bpr-detail-wrapper .k-grid-header th.k-header {
-    background: #4472C4 !important;
+    background: #106DB6 !important;
     color: #ffffff !important;
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 0.5px;
-    border-bottom: 2px solid #3a63ad !important;
+    border-bottom: 2px solid #106DB6 !important;
 }
 
 .bpr-detail-wrapper .k-panelbar { 
@@ -373,16 +489,17 @@
 
 .bpr-detail-wrapper .k-panelbar .k-link,
 .bpr-detail-wrapper .k-panelbar .k-link.k-header {
-    background: #4472C4 !important;
+    background: #106DB6 !important;
     color: #ffffff !important;
     font-weight: 600 !important;
-    padding: 18px 24px !important;
+    font-size: 14px !important;
+    padding: 14px 24px !important;
     transition: none;
     border: none !important;
 }
 .bpr-detail-wrapper .k-panelbar .k-link:hover,
 .bpr-detail-wrapper .k-panelbar .k-item > .k-link.k-state-hover {
-    background: #4472C4 !important;
+    background: #106DB6 !important;
     color: #ffffff !important;
 }
 .bpr-detail-wrapper .k-panelbar .k-link .k-icon {
@@ -393,14 +510,14 @@
 .bpr-detail-wrapper .k-panelbar .k-item.k-state-active > .k-link,
 .bpr-detail-wrapper .k-panelbar .k-link.k-state-selected,
 .bpr-detail-wrapper .k-panelbar .k-link.k-state-focused {
-    background: #3a63ad !important;
+    background: #106DB6 !important;
     color: #ffffff !important;
     border-left: none !important;
 }
 .bpr-detail-wrapper .k-panelbar .k-item.k-state-expanded > .k-link:hover,
 .bpr-detail-wrapper .k-panelbar .k-item.k-state-active > .k-link:hover,
 .bpr-detail-wrapper .k-panelbar .k-link.k-state-selected.k-state-hover {
-    background: #3a63ad !important;
+    background: #106DB6 !important;
     color: #ffffff !important;
 }
 .bpr-detail-wrapper .k-panelbar .k-item.k-state-expanded > .k-link .k-icon,
@@ -425,6 +542,7 @@
 
 <div class="bpr-detail-wrapper">
 
+    <!-- Card informasi singkat mengenai transaksi seperti ID, Nama, dan Status -->
     <div class="bpr-info-card">
         <div class="bpr-info-row-item">
             <div class="bpr-info-lbl">Task ID</div>
@@ -455,6 +573,7 @@
         </div>
     </div>
 
+    <!-- Bagian grid untuk deskripsi item transaksi -->
     <div class="bpr-blk">
         <div class="bpr-blk-title">
             <i class="fa-solid fa-table-list"></i> Transaction Description
@@ -462,26 +581,35 @@
         <div id="transactionDescGrid_@txId"></div>
     </div>
 
+    <!-- Bagian detail data dinamis untuk setiap inputan dari pengguna -->
     <div class="bpr-blk">
-        <div class="bpr-blk-title">
-            <i class="fa-solid fa-layer-group"></i> Transaction Items Details
+        <div class="bpr-blk-title" style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <i class="fa-solid fa-layer-group"></i> Transaction Items Details
+            </div>
+            <div class="bpr-pb-controls" style="display: flex; gap: 8px;">
+                <button type="button" id="btnToggleAll_@txId" class="bpr-btn-toggle" data-expanded="false" title="Expand / Close All Sections">
+                    <i class="fa-solid fa-angles-down"></i> <span class="btn-text">Expand All</span>
+                </button>
+            </div>
         </div>
         <div class="bpr-pb-wrap">
             <div class="bpr-pb-item-info">
-                <i class="fa-solid fa-file-lines" style="color:#0054a6;"></i>
+                <i class="fa-solid fa-file-lines" style="color:#106DB6;"></i>
                 <strong>Item #1</strong>
                 <span class="sep"></span>
                 @Model.Parent.Title
                 <span class="desc">/ @Model.Parent.Description</span>
             </div>
 
+            <!-- Panelbar dinamis untuk menampilkan section dan kolom inputan -->
             <ul id="formSectionPanelBar_@txId">
                 @for (int sIdx = 0; sIdx < Model.FormSections.Count; sIdx++)
                 {
                     var sec    = Model.FormSections[sIdx];
                     var isLast = sIdx == Model.FormSections.Count - 1;
-                    var expAttr = sIdx == 0 ? " class=\"k-state-active\"" : "";
-                    <li@(Html.Raw(expAttr))>
+                    var expAttr = sIdx == 0 ? " class=\"k-state-active custom-header-color\"" : " class=\"custom-header-color\"";
+                    <li@(Html.Raw(expAttr)) data-color="@(sec.HeaderColor)">
                         <span>@sec.SectionName</span>
                         <div>
                             <div class="bpr-fg">
@@ -490,14 +618,14 @@
                                     var inp  = Model.Inputans.FirstOrDefault(i => i.ColumnPropId == col.ColumnPropId);
                                     var val  = inp?.Value ?? "";
                                     var fid  = col.ColumnPropFormName + "_" + txId;
-                                    var isCur = col.ColumnPropType == "currency";
+                                    var isCur = col.DataType == SHUNetMVC.Web.Models.BprFieldType.Currency;
 
                                     @if (isRO)
                                     {
-                                        <div class="bpr-ro-row">
-                                            <div class="bpr-ro-label">@col.ColumnProperty :</div>
-                                            <div class="bpr-ro-value">
-                                                @if (col.IsMultiLine)
+                                        <div class="bpr-ff">
+                                            <div class="bpr-ff-lbl">@col.ColumnProperty :</div>
+                                            <div class="bpr-ff-ctrl">
+                                                @if (col.IsArray)
                                                 {
                                                     var mlInputs = Model.Inputans
                                                         .Where(i => i.ColumnPropId == col.ColumnPropId)
@@ -505,29 +633,36 @@
                                                         .ToList();
                                                     if (mlInputs.Count > 0)
                                                     {
-                                                        <ul class="bpr-ro-ml-list">
+                                                        <ul class="bpr-ro-ml-list" style="padding-top: 10px; margin: 0; list-style-type: none; padding-left: 0;">
                                                             @for (int li = 0; li < mlInputs.Count; li++)
                                                             {
                                                                 var v = mlInputs[li].Value;
                                                                 var displayVal = isCur && !string.IsNullOrEmpty(v) ? "USD " + v : v;
-                                                                <li><span class="ro-num">@(li + 1).</span> <span>@(string.IsNullOrEmpty(v) ? "-" : displayVal)</span></li>
+                                                                <li style="margin-bottom: 8px;"><span class="ro-num" style="font-weight: 600; margin-right: 8px;">@(li + 1).</span> <span style="font-size: 13px;">@(string.IsNullOrEmpty(v) ? "-" : displayVal)</span></li>
                                                             }
                                                         </ul>
                                                     }
                                                     else
                                                     {
-                                                        <span>-</span>
+                                                        <div style="padding-top: 10px;">-</div>
                                                     }
                                                 }
                                                 else
                                                 {
                                                     var displayVal = isCur && !string.IsNullOrEmpty(val) ? "USD " + val : val;
-                                                    <span>@(string.IsNullOrEmpty(val) ? "-" : displayVal)</span>
+                                                    if (col.DataType == SHUNetMVC.Web.Models.BprFieldType.RichText && !string.IsNullOrEmpty(val))
+                                                    {
+                                                        <div style="padding-top: 10px; font-size: 13px;">@Html.Raw(val)</div>
+                                                    }
+                                                    else
+                                                    {
+                                                        <div style="padding-top: 10px;">@(string.IsNullOrEmpty(val) ? "-" : displayVal)</div>
+                                                    }
                                                 }
                                             </div>
                                         </div>
                                     }
-                                    else if (col.IsMultiLine)
+                                    else if (col.IsArray)
                                     {
                                         var mlInputs = Model.Inputans
                                             .Where(i => i.ColumnPropId == col.ColumnPropId)
@@ -535,24 +670,25 @@
                                             .ToList();
                                         var mlCount  = mlInputs.Count > 0 ? mlInputs.Count : 0;
                                         var mlId     = "ml_" + col.ColumnPropFormName + "_" + txId;
+                                        var fieldTypeStr = col.DataType.ToString().ToLower();
 
-                                        <div class="bpr-ml-wrapper" id="@mlId"
+                                        <div class="bpr-ml-wrapper bpr-ff" id="@mlId"
                                              data-ml-field="true"
-                                             data-col-type="@col.ColumnPropType"
+                                             data-col-type="@fieldTypeStr"
                                              data-col-name="@col.ColumnPropFormName"
                                              data-col-id="@col.ColumnPropId"
                                              data-max-lines="@col.MaxLines"
                                              data-tx-id="@txId"
                                              data-readonly="false">
-                                            <div class="bpr-ml-header">
-                                                <label class="bpr-ff-lbl">
+                                             
+                                            <div class="bpr-ff-lbl" style="display: flex; flex-direction: column; gap: 8px;">
+                                                <label>
                                                     <span class="bpr-ff-req">*</span>@col.ColumnProperty
-                                                    <span class="bpr-ml-badge"><i class="fa-solid fa-layer-group" style="font-size:8px;"></i> <span class="bpr-ml-line-count">@mlCount</span> line(s)</span>
                                                 </label>
-                                                <div class="bpr-ml-count-wrap">
+                                                <div class="bpr-ml-count-wrap" style="font-size: 12px; font-weight: normal; color: #64748b;">
                                                     <span class="bpr-ml-count-label">Jumlah baris:</span>
                                                     @{
-                                                        var ddHtml = "<select class=\"bpr-ml-count-dd\">";
+                                                        var ddHtml = "<select class=\"bpr-ml-count-dd\" style=\"margin-left: 6px; padding: 2px 4px; border: 1px solid #cbd5e1; border-radius: 4px;\">";
                                                         for (int n = 0; n <= col.MaxLines; n++)
                                                         {
                                                             var sel = (n == mlCount) ? " selected" : "";
@@ -564,70 +700,42 @@
                                                 </div>
                                             </div>
 
-                                            <div class="bpr-ml-lines">
-                                                @if (mlCount == 0)
-                                                {
-                                                    <div class="bpr-ml-empty">Belum ada data. Klik "+ Tambah" atau pilih jumlah baris.</div>
-                                                }
-                                                else
-                                                {
+                                            <div class="bpr-ff-ctrl">
+                                                <div class="bpr-ml-lines">
+                                                    @if (mlCount == 0)
+                                                    {
+                                                        <div class="bpr-ml-empty">Belum ada data. Klik "+ Tambah Row" atau pilih jumlah baris.</div>
+                                                    }
+                                                    else
+                                                    {
                                                     @for (int li = 0; li < mlInputs.Count; li++)
                                                     {
                                                         var lineInp = mlInputs[li];
                                                         var lineId  = col.ColumnPropFormName + "_" + txId + "_line_" + li;
                                                         <div class="bpr-ml-line" data-line-index="@li">
-                                                            <div class="bpr-ml-num">@(li + 1)</div>
+                                                            <div class="bpr-ml-num">@(li + 1).</div>
                                                             <div class="bpr-ml-input">
-                                                                @if (col.ColumnPropType == "select")
-                                                                {
-                                                                    <select id="@lineId" name="@(col.ColumnPropFormName)[@li]"
-                                                                            data-ml-kendo="dropdownlist"
-                                                                            data-value="@lineInp.Value"
-                                                                            class="bpr-fw">
-                                                                        @if (!string.IsNullOrEmpty(lineInp.Value))
-                                                                        { <option value="@lineInp.Value" selected>@lineInp.Value</option> }
-                                                                        else
-                                                                        { <option value="">Pilih...</option> }
-                                                                    </select>
-                                                                }
-                                                                else if (col.ColumnPropType == "number")
-                                                                {
-                                                                    <input id="@lineId" name="@(col.ColumnPropFormName)[@li]"
-                                                                           data-ml-kendo="numeric"
-                                                                           data-value="@lineInp.Value"
-                                                                           class="bpr-fw" />
-                                                                }
-                                                                else if (isCur)
-                                                                {
-                                                                    <div class="bpr-cur bpr-fw">
-                                                                        <div class="bpr-cur-pfx">USD</div>
-                                                                        <input id="@lineId" name="@(col.ColumnPropFormName)[@li]"
-                                                                               data-ml-kendo="currency"
-                                                                               data-value="@lineInp.Value"
-                                                                               style="flex:1;" />
-                                                                    </div>
-                                                                }
-                                                                else
-                                                                {
-                                                                    <input type="text" id="@lineId" name="@(col.ColumnPropFormName)[@li]"
-                                                                           data-ml-kendo="textbox"
-                                                                           value="@lineInp.Value"
-                                                                           class="bpr-fw"
-                                                                           placeholder="@col.ColumnProperty..." />
-                                                                }
+                                                                <input type="text" id="@lineId" name="@(col.ColumnPropFormName)[@li]"
+                                                                       data-ml-kendo="@fieldTypeStr"
+                                                                       value="@lineInp.Value"
+                                                                       class="bpr-fw"
+                                                                       placeholder="@col.ColumnProperty..." />
+                                                                <div class="bpr-options-data" style="display:none;">@(string.Join(",", col.Options))</div>
                                                             </div>
                                                             <button type="button" class="bpr-ml-rm" title="Hapus baris">
                                                                 <i class="fa-solid fa-xmark"></i>
                                                             </button>
                                                         </div>
                                                     }
-                                                }
-                                            </div>
+                                                    }
+                                                </div>
 
-                                            <div class="bpr-ml-footer">
-                                                <button type="button" class="bpr-ml-add">
-                                                    <i class="fa-solid fa-plus"></i> Tambah
-                                                </button>
+                                                <div class="bpr-ml-footer" style="margin-top: 4px; display: flex; gap: 12px;">
+                                                    <button type="button" class="bpr-ml-add k-button" data-type="@fieldTypeStr" style="flex: 1; padding: 10px; border: 1px dashed #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; color: #475569; font-weight: 600;">
+                                                        <i class="fa-solid fa-plus" style="margin-right: 4px;"></i> Tambah Row (@col.DataType)
+                                                    </button>
+                                                    <div class="bpr-options-data" style="display:none;">@(string.Join(",", col.Options))</div>
+                                                </div>
                                             </div>
                                         </div>
                                     }
@@ -638,39 +746,49 @@
                                                 <span class="bpr-ff-req">*</span>@col.ColumnProperty
                                             </label>
                                             <div class="bpr-ff-ctrl">
-                                                @if (col.ColumnPropType == "select")
+                                                @switch (col.DataType)
                                                 {
-                                                    <select id="@fid" name="@col.ColumnPropFormName"
-                                                            data-kendo-type="dropdownlist"
-                                                            data-value="@val" class="bpr-fw">
-                                                        @if (!string.IsNullOrEmpty(val))
-                                                        { <option value="@val" selected>@val</option> }
-                                                        else
-                                                        { <option value="">Pilih...</option> }
-                                                    </select>
-                                                    @if (col.ColumnProperty.Contains("Resiko") || col.ColumnProperty.Contains("Deskripsi"))
-                                                    { <span class="bpr-unit">line(s)</span> }
-                                                }
-                                                else if (col.ColumnPropType == "number")
-                                                {
-                                                    <input id="@fid" name="@col.ColumnPropFormName"
-                                                           data-kendo-type="numeric" data-value="@val"
-                                                           class="bpr-fw" />
-                                                }
-                                                else if (isCur)
-                                                {
-                                                    <div class="bpr-cur bpr-fw">
-                                                        <div class="bpr-cur-pfx">USD</div>
+                                                    case SHUNetMVC.Web.Models.BprFieldType.Dropdown:
+                                                        <select id="@fid" name="@col.ColumnPropFormName"
+                                                                data-kendo-type="dropdownlist"
+                                                                data-value="@val" class="bpr-fw">
+                                                            <option value="">Pilih...</option>
+                                                            @foreach (var opt in col.Options)
+                                                            {
+                                                                if (opt == val) { <option value="@opt" selected>@opt</option> }
+                                                                else { <option value="@opt">@opt</option> }
+                                                            }
+                                                        </select>
+                                                        break;
+                                                    case SHUNetMVC.Web.Models.BprFieldType.Number:
                                                         <input id="@fid" name="@col.ColumnPropFormName"
-                                                               data-kendo-type="currency" data-value="@val"
-                                                               style="flex:1;" />
-                                                    </div>
-                                                }
-                                                else
-                                                {
-                                                    <input type="text" id="@fid" name="@col.ColumnPropFormName"
-                                                           data-kendo-type="textbox" value="@val"
-                                                           class="bpr-fw" placeholder="@col.ColumnProperty..." />
+                                                               data-kendo-type="numeric" data-value="@val"
+                                                               class="bpr-fw" />
+                                                        break;
+                                                    case SHUNetMVC.Web.Models.BprFieldType.Currency:
+                                                        <div class="bpr-cur bpr-fw">
+                                                            <div class="bpr-cur-pfx">USD</div>
+                                                            <input id="@fid" name="@col.ColumnPropFormName"
+                                                                   data-kendo-type="currency" data-value="@val"
+                                                                   style="flex:1;" />
+                                                        </div>
+                                                        break;
+                                                    case SHUNetMVC.Web.Models.BprFieldType.LongText:
+                                                        <textarea id="@fid" name="@col.ColumnPropFormName"
+                                                                  data-kendo-type="textarea"
+                                                                  class="bpr-fw" rows="3" placeholder="@col.ColumnProperty...">@val</textarea>
+                                                        break;
+                                                    case SHUNetMVC.Web.Models.BprFieldType.RichText:
+                                                        <textarea id="@fid" name="@col.ColumnPropFormName"
+                                                                  data-kendo-type="rte"
+                                                                  class="bpr-fw" rows="3">@val</textarea>
+                                                        break;
+                                                    case SHUNetMVC.Web.Models.BprFieldType.Text:
+                                                    default:
+                                                        <input type="text" id="@fid" name="@col.ColumnPropFormName"
+                                                               data-kendo-type="textbox" value="@val"
+                                                               class="bpr-fw" placeholder="@col.ColumnProperty..." />
+                                                        break;
                                                 }
                                             </div>
                                         </div>
@@ -695,6 +813,12 @@
             <i class="fa-solid fa-paperclip"></i> Files / Documents
         </div>
         <div class="bpr-files-box">
+            @if (!isRO)
+            {
+                <div style="margin-bottom: 16px;">
+                    <input type="file" id="UploadFiles_@txId" name="files" />
+                </div>
+            }
             <div class="bpr-files-title">1 Dokumen Upload</div>
             <a href="#" class="bpr-file-link">
                 <i class="fa-solid fa-file-pdf" style="color:#c00;"></i>
@@ -744,7 +868,7 @@
             </div>
             <div class="bpr-action-body">
                 <div class="bpr-comment-ro">
-                    @(string.IsNullOrEmpty(Model.Parent.Comment) ? "-" : Model.Parent.Comment)
+                    @Html.Raw(string.IsNullOrEmpty(Model.Parent.Comment) ? "-" : Model.Parent.Comment)
                 </div>
             </div>
         </div>
@@ -802,9 +926,55 @@
         ]
     });
 
-    $("#formSectionPanelBar_" + txId).kendoPanelBar({
+    var formPanelBar = $("#formSectionPanelBar_" + txId).kendoPanelBar({
         expandMode: "multiple",
         animation: { expand: { effects: "expandVertical", duration: 250 }, collapse: { effects: "expandVertical", duration: 250 } }
+    }).data("kendoPanelBar");
+
+    // Apply custom header color dynamically using style with !important
+    $("#formSectionPanelBar_" + txId + " > li.custom-header-color").each(function() {
+        var clr = $(this).attr("data-color");
+        if (clr) {
+            var $link = $(this).children(".k-link");
+            $link[0].style.setProperty("background", clr, "important");
+            $link[0].style.setProperty("border-left", "none", "important"); // preserve standard
+            
+            // Reapply on hover interactions by adding a style tag block per panel if needed, 
+            // but inline style with !important usually persists.
+            $link.hover(function(){
+                this.style.setProperty("background", clr, "important");
+            }, function(){
+                this.style.setProperty("background", clr, "important");
+            });
+        }
+    });
+
+    $("#btnToggleAll_" + txId).on("click", function() {
+        var $btn = $(this);
+        var isExpanded = $btn.attr("data-expanded") === "true";
+        var $items = $("#formSectionPanelBar_" + txId + " > li");
+        if (formPanelBar) {
+            // Disable animation for bulk operation to prevent lag
+            var oldAnim = formPanelBar.options.animation;
+            formPanelBar.options.animation = false;
+
+            if (isExpanded) {
+                formPanelBar.collapse($items);
+                $btn.attr("data-expanded", "false");
+                $btn.find(".btn-text").text("Expand All");
+                $btn.find("i").removeClass("fa-angles-up").addClass("fa-angles-down");
+            } else {
+                formPanelBar.expand($items);
+                $btn.attr("data-expanded", "true");
+                $btn.find(".btn-text").text("Close All");
+                $btn.find("i").removeClass("fa-angles-down").addClass("fa-angles-up");
+            }
+            
+            // Restore animation
+            setTimeout(function() {
+                formPanelBar.options.animation = oldAnim;
+            }, 50);
+        }
     });
 
     $("[data-kendo-type='dropdownlist']").each(function () {
@@ -836,195 +1006,258 @@
         }
     });
 
-    // ─── Multi-Line Field Logic ───
-    function initMlKendoWidget($el, colType, readonly) {
-        var kendoType = $el.data("ml-kendo") || colType;
-        if (kendoType === "dropdownlist") {
-            var cur = $el.data("value") || "";
-            $el.kendoDropDownList({ enable: !readonly });
-            if (cur) {
-                var ddl = $el.data("kendoDropDownList");
-                if (ddl) { ddl.value(cur); if (!ddl.value()) { ddl.dataSource.add({ text: cur, value: cur }); ddl.value(cur); } }
-            }
-        } else if (kendoType === "numeric") {
-            var v = parseFloat($el.data("value")) || 0;
-            $el.kendoNumericTextBox({ format: "n0", decimals: 0, value: v, enable: !readonly, spinners: !readonly });
-        } else if (kendoType === "currency") {
-            var v2 = parseFloat($el.data("value")) || 0;
-            $el.kendoNumericTextBox({ format: "n2", decimals: 2, value: v2, enable: !readonly, spinners: !readonly });
-        } else if (kendoType === "textbox") {
-            if (typeof $el.kendoTextBox === "function") {
-                $el.kendoTextBox({ enable: !readonly });
-            } else {
-                $el.addClass("k-input").css({ width: "100%", boxSizing: "border-box" });
-                if (readonly) $el.prop("readonly", true);
-            }
-        }
-    }
-
-    function updateMlState($wrapper) {
-        var $lines = $wrapper.find(".bpr-ml-lines .bpr-ml-line");
-        var count = $lines.length;
-        var maxLines = parseInt($wrapper.data("max-lines")) || 99;
-
-        // Update badge count
-        $wrapper.find(".bpr-ml-line-count").text(count);
-
-        // Sync dropdown
-        $wrapper.find(".bpr-ml-count-dd").val(count);
-
-        // Enable/disable add button
-        var $addBtn = $wrapper.find(".bpr-ml-add");
-        if (count >= maxLines) {
-            $addBtn.prop("disabled", true);
-        } else {
-            $addBtn.prop("disabled", false);
-        }
-
-        // Re-index line numbers
-        $lines.each(function (i) {
-            $(this).attr("data-line-index", i);
-            $(this).find(".bpr-ml-num").text(i + 1);
+    if (!isRO) {
+        $("#UploadFiles_" + txId).kendoUpload({
+            multiple: true
         });
 
-        // Show/hide empty state
-        var $linesContainer = $wrapper.find(".bpr-ml-lines");
-        if (count === 0) {
-            if ($linesContainer.find(".bpr-ml-empty").length === 0) {
-                $linesContainer.html('<div class="bpr-ml-empty">Belum ada data. Klik "+ Tambah" atau pilih jumlah baris.</div>');
+        $("#CommentTA_" + txId).kendoEditor({
+            tools: [
+                "bold", "italic", "underline", "strikethrough",
+                "justifyLeft", "justifyCenter", "justifyRight", "justifyFull",
+                "insertUnorderedList", "insertOrderedList", "indent", "outdent",
+                "createLink", "unlink", "insertImage", "insertFile", "tableWizard",
+                "createTable", "addRowAbove", "addRowBelow", "addColumnLeft",
+                "addColumnRight", "deleteRow", "deleteColumn", "viewHtml",
+                "formatting", "cleanFormatting", "fontName", "fontSize", "foreColor", "backColor"
+            ],
+            imageBrowser: {
+                messages: {
+                    dropFilesHere: "Drop image here"
+                },
+                transport: {
+                    read: "/ImageBrowser/Read",
+                    destroy: {
+                        url: "/ImageBrowser/Destroy",
+                        type: "POST"
+                    },
+                    create: {
+                        url: "/ImageBrowser/Create",
+                        type: "POST"
+                    },
+                    thumbnailUrl: "/ImageBrowser/Thumbnail",
+                    uploadUrl: "/ImageBrowser/Upload",
+                    imageUrl: "/ImageBrowser/Image?path={0}"
+                }
+            },
+            fileBrowser: {
+                messages: {
+                    dropFilesHere: "Drop file here"
+                },
+                transport: {
+                    read: "/FileBrowser/Read",
+                    destroy: {
+                        url: "/FileBrowser/Destroy",
+                        type: "POST"
+                    },
+                    create: {
+                        url: "/FileBrowser/Create",
+                        type: "POST"
+                    },
+                    uploadUrl: "/FileBrowser/Upload",
+                    fileUrl: "/FileBrowser/File?fileName={0}"
+                }
             }
-        } else {
-            $linesContainer.find(".bpr-ml-empty").remove();
-        }
-    }
-
-    function createLineHtml(colName, colType, txIdVal, lineIdx, value) {
-        var lineId = colName + "_" + txIdVal + "_line_" + lineIdx;
-        var inputHtml = "";
-
-        if (colType === "select") {
-            inputHtml = '<select id="' + lineId + '" name="' + colName + '[' + lineIdx + ']"'
-                      + ' data-ml-kendo="dropdownlist" data-value="' + (value || '') + '" class="bpr-fw">'
-                      + '<option value="">Pilih...</option>'
-                      + '</select>';
-        } else if (colType === "number") {
-            inputHtml = '<input id="' + lineId + '" name="' + colName + '[' + lineIdx + ']"'
-                      + ' data-ml-kendo="numeric" data-value="' + (value || '0') + '" class="bpr-fw" />';
-        } else if (colType === "currency") {
-            inputHtml = '<div class="bpr-cur bpr-fw">'
-                      + '<div class="bpr-cur-pfx">USD</div>'
-                      + '<input id="' + lineId + '" name="' + colName + '[' + lineIdx + ']"'
-                      + ' data-ml-kendo="currency" data-value="' + (value || '0') + '" style="flex:1;" />'
-                      + '</div>';
-        } else {
-            inputHtml = '<input type="text" id="' + lineId + '" name="' + colName + '[' + lineIdx + ']"'
-                      + ' data-ml-kendo="textbox" value="' + (value || '') + '" class="bpr-fw"'
-                      + ' placeholder="..." />';
-        }
-
-        return '<div class="bpr-ml-line" data-line-index="' + lineIdx + '">'
-             + '<div class="bpr-ml-num">' + (lineIdx + 1) + '</div>'
-             + '<div class="bpr-ml-input">' + inputHtml + '</div>'
-             + '<button type="button" class="bpr-ml-rm" title="Hapus baris"><i class="fa-solid fa-xmark"></i></button>'
-             + '</div>';
-    }
-
-    function addMlLine($wrapper, value) {
-        var $linesContainer = $wrapper.find(".bpr-ml-lines");
-        var colType = $wrapper.data("col-type");
-        var colName = $wrapper.data("col-name");
-        var txIdVal = $wrapper.data("tx-id");
-        var maxLines = parseInt($wrapper.data("max-lines")) || 99;
-        var currentCount = $linesContainer.find(".bpr-ml-line").length;
-
-        if (currentCount >= maxLines) return;
-
-        // Remove empty state
-        $linesContainer.find(".bpr-ml-empty").remove();
-
-        var html = createLineHtml(colName, colType, txIdVal, currentCount, value || "");
-        var $newLine = $(html);
-        $linesContainer.append($newLine);
-
-        // Init Kendo widget on new line
-        var $input = $newLine.find("[data-ml-kendo]");
-        if ($input.length) {
-            initMlKendoWidget($input, $input.data("ml-kendo"), false);
-        }
-
-        updateMlState($wrapper);
-    }
-
-    function removeMlLine($wrapper, $line) {
-        // Destroy Kendo widgets before removing
-        $line.find("[data-ml-kendo='dropdownlist']").each(function () {
-            var w = $(this).data("kendoDropDownList");
-            if (w) w.destroy();
         });
-        $line.find("[data-ml-kendo='numeric'], [data-ml-kendo='currency']").each(function () {
-            var w = $(this).data("kendoNumericTextBox");
-            if (w) w.destroy();
-        });
-        $line.find("[data-ml-kendo='textbox']").each(function () {
-            var w = $(this).data("kendoTextBox");
-            if (w) w.destroy();
-        });
-
-        $line.remove();
-        updateMlState($wrapper);
     }
 
-    function setMlLineCount($wrapper, targetCount) {
-        var $linesContainer = $wrapper.find(".bpr-ml-lines");
-        var currentLines = $linesContainer.find(".bpr-ml-line");
-        var currentCount = currentLines.length;
-        var maxLines = parseInt($wrapper.data("max-lines")) || 99;
+    // ─── Reusable Multi-Line Form Element (Standardization) ───
+    if (!window.BprMultiLineManager) {
+        window.BprMultiLineManager = {
+            initWidget: function ($el, colType, readonly) {
+                var kendoType = $el.data("ml-kendo") || colType;
+                if (kendoType === "dropdownlist") {
+                    var cur = $el.data("value") || "";
+                    $el.kendoDropDownList({ enable: !readonly });
+                    if (cur) {
+                        var ddl = $el.data("kendoDropDownList");
+                        if (ddl) { ddl.value(cur); if (!ddl.value()) { ddl.dataSource.add({ text: cur, value: cur }); ddl.value(cur); } }
+                    }
+                } else if (kendoType === "numeric") {
+                    var v = parseFloat($el.data("value")) || 0;
+                    $el.kendoNumericTextBox({ format: "n0", decimals: 0, value: v, enable: !readonly, spinners: !readonly });
+                } else if (kendoType === "currency") {
+                    var v2 = parseFloat($el.data("value")) || 0;
+                    $el.kendoNumericTextBox({ format: "n2", decimals: 2, value: v2, enable: !readonly, spinners: !readonly });
+                } else if (kendoType === "textbox") {
+                    if (typeof $el.kendoTextBox === "function") {
+                        $el.kendoTextBox({ enable: !readonly });
+                    } else {
+                        $el.addClass("k-input").css({ width: "100%", boxSizing: "border-box" });
+                        if (readonly) $el.prop("readonly", true);
+                    }
+                } else if (kendoType === "textarea") {
+                    if (typeof $el.kendoTextArea === "function") {
+                        $el.kendoTextArea({ enable: !readonly, rows: 3 });
+                    } else {
+                        $el.addClass("k-input").css({ width: "100%", boxSizing: "border-box", minHeight: "80px" });
+                        if (readonly) $el.prop("readonly", true);
+                    }
+                } else if (kendoType === "rte") {
+                    $el.kendoEditor({
+                        tools: [
+                            "bold", "italic", "underline", "strikethrough",
+                            "justifyLeft", "justifyCenter", "justifyRight",
+                            "insertUnorderedList", "insertOrderedList"
+                        ]
+                    });
+                    var editorWrapper = $el.closest(".k-editor");
+                    if (editorWrapper.length > 0) {
+                        editorWrapper.css("width", "100%");
+                    }
+                }
+            },
 
-        targetCount = Math.max(0, Math.min(targetCount, maxLines));
+            updateState: function ($wrapper) {
+                var $lines = $wrapper.find(".bpr-ml-lines .bpr-ml-line");
+                var count = $lines.length;
+                var maxLines = parseInt($wrapper.data("max-lines")) || 99;
 
-        if (targetCount > currentCount) {
-            // Add lines
-            for (var i = currentCount; i < targetCount; i++) {
-                addMlLine($wrapper, "");
+                $wrapper.find(".bpr-ml-line-count").text(count);
+                $wrapper.find(".bpr-ml-count-dd").val(count);
+
+                var $addBtn = $wrapper.find(".bpr-ml-add");
+                $addBtn.prop("disabled", count >= maxLines);
+
+                $lines.each(function (i) {
+                    $(this).attr("data-line-index", i);
+                    $(this).find(".bpr-ml-num").text(i + 1);
+                });
+
+                var $linesContainer = $wrapper.find(".bpr-ml-lines");
+                if (count === 0) {
+                    if ($linesContainer.find(".bpr-ml-empty").length === 0) {
+                        $linesContainer.html('<div class="bpr-ml-empty">Belum ada data. Klik "+ Tambah" atau pilih jumlah baris.</div>');
+                    }
+                } else {
+                    $linesContainer.find(".bpr-ml-empty").remove();
+                }
+            },
+
+            createLineHtml: function (colName, colType, txIdVal, lineIdx, value, specificType, optionsData) {
+                var lineId = colName + "_" + txIdVal + "_line_" + lineIdx;
+                var inputHtml = "";
+                var typeToUse = specificType || "textbox"; // Default to textbox per user request
+
+                if (typeToUse === "dropdown") {
+                    var opts = optionsData ? optionsData.split(",") : [];
+                    var optionsHtml = '<option value="">Pilih...</option>';
+                    for (var o = 0; o < opts.length; o++) {
+                        var optVal = opts[o].trim();
+                        if (optVal) {
+                            var sel = (optVal === value) ? " selected" : "";
+                            optionsHtml += '<option value="' + optVal + '"' + sel + '>' + optVal + '</option>';
+                        }
+                    }
+                    inputHtml = '<select id="' + lineId + '" name="' + colName + '[' + lineIdx + ']"'
+                              + ' data-ml-kendo="dropdownlist" data-value="' + (value || '') + '" class="bpr-fw">'
+                              + optionsHtml + '</select>';
+                } else if (typeToUse === "textarea" || typeToUse === "longtext") {
+                    inputHtml = '<textarea id="' + lineId + '" name="' + colName + '[' + lineIdx + ']"'
+                              + ' class="bpr-ml-textarea" placeholder="..." data-ml-kendo="textarea">' + (value || '') + '</textarea>';
+                } else if (typeToUse === "rte" || typeToUse === "richtext") {
+                    inputHtml = '<textarea id="' + lineId + '" name="' + colName + '[' + lineIdx + ']"'
+                              + ' data-ml-kendo="rte" style="width: 100%; min-height: 120px;">' + (value || '') + '</textarea>';
+                } else if (typeToUse === "number") {
+                    inputHtml = '<input id="' + lineId + '" name="' + colName + '[' + lineIdx + ']"'
+                              + ' data-ml-kendo="numeric" data-value="' + (value || '0') + '" class="bpr-fw" />';
+                } else if (typeToUse === "currency") {
+                    inputHtml = '<div class="bpr-cur bpr-fw"><div class="bpr-cur-pfx">USD</div>'
+                              + '<input id="' + lineId + '" name="' + colName + '[' + lineIdx + ']"'
+                              + ' data-ml-kendo="currency" data-value="' + (value || '0') + '" style="flex:1;" /></div>';
+                } else {
+                    inputHtml = '<input type="text" id="' + lineId + '" name="' + colName + '[' + lineIdx + ']"'
+                              + ' data-ml-kendo="textbox" value="' + (value || '') + '" class="bpr-fw" placeholder="..." />';
+                }
+
+                return '<div class="bpr-ml-line" data-line-index="' + lineIdx + '">'
+                     + '<div class="bpr-ml-num">' + (lineIdx + 1) + '.</div>'
+                     + '<div class="bpr-ml-input">' + inputHtml + '</div>'
+                     + '<button type="button" class="bpr-ml-rm" title="Hapus baris"><i class="fa-solid fa-xmark"></i></button>'
+                     + '</div>';
+            },
+                
+            addLine: function ($wrapper, value, specificType) {
+                var $linesContainer = $wrapper.find(".bpr-ml-lines");
+                var maxLines = parseInt($wrapper.data("max-lines")) || 99;
+                var currentCount = $linesContainer.find(".bpr-ml-line").length;
+                var optionsData = $wrapper.find(".bpr-options-data").first().text();
+
+                if (currentCount >= maxLines) return;
+                $linesContainer.find(".bpr-ml-empty").remove();
+
+                var html = this.createLineHtml($wrapper.data("col-name"), $wrapper.data("col-type"), $wrapper.data("tx-id"), currentCount, value || "", specificType, optionsData);
+                var $newLine = $(html);
+                $linesContainer.append($newLine);
+
+                var $input = $newLine.find("[data-ml-kendo]");
+                if ($input.length) {
+                    this.initWidget($input, $input.data("ml-kendo"), false);
+                }
+                this.updateState($wrapper);
+            },
+
+            removeLine: function ($wrapper, $line) {
+                $line.find("[data-ml-kendo='dropdownlist']").each(function () {
+                    var w = $(this).data("kendoDropDownList");
+                    if (w) w.destroy();
+                });
+                $line.find("[data-ml-kendo='numeric'], [data-ml-kendo='currency']").each(function () {
+                    var w = $(this).data("kendoNumericTextBox");
+                    if (w) w.destroy();
+                });
+                $line.find("[data-ml-kendo='textbox']").each(function () {
+                    var w = $(this).data("kendoTextBox");
+                    if (w) w.destroy();
+                });
+                $line.find("[data-ml-kendo='rte']").each(function () {
+                    var w = $(this).data("kendoEditor");
+                    if (w) w.destroy();
+                });
+                $line.remove();
+                this.updateState($wrapper);
+            },
+
+            setLineCount: function ($wrapper, targetCount) {
+                var currentLines = $wrapper.find(".bpr-ml-lines .bpr-ml-line");
+                var currentCount = currentLines.length;
+                var maxLines = parseInt($wrapper.data("max-lines")) || 99;
+                targetCount = Math.max(0, Math.min(targetCount, maxLines));
+
+                if (targetCount > currentCount) {
+                    for (var i = currentCount; i < targetCount; i++) this.addLine($wrapper, "");
+                } else if (targetCount < currentCount) {
+                    for (var j = currentCount - 1; j >= targetCount; j--) this.removeLine($wrapper, $(currentLines[j]));
+                }
+            },
+
+            initEvents: function () {
+                $(document).off("click", ".bpr-ml-add").on("click", ".bpr-ml-add", function () {
+                    var specificType = $(this).data("type") || "textbox";
+                    window.BprMultiLineManager.addLine($(this).closest(".bpr-ml-wrapper"), "", specificType);
+                });
+
+                $(document).off("click", ".bpr-ml-rm").on("click", ".bpr-ml-rm", function () {
+                    window.BprMultiLineManager.removeLine($(this).closest(".bpr-ml-wrapper"), $(this).closest(".bpr-ml-line"));
+                });
+
+                $(document).off("change", ".bpr-ml-count-dd").on("change", ".bpr-ml-count-dd", function () {
+                    window.BprMultiLineManager.setLineCount($(this).closest(".bpr-ml-wrapper"), parseInt($(this).val()) || 0);
+                });
             }
-        } else if (targetCount < currentCount) {
-            for (var j = currentCount - 1; j >= targetCount; j--) {
-                removeMlLine($wrapper, $(currentLines[j]));
-            }
-        }
+        };
+
+        window.BprMultiLineManager.initEvents();
     }
 
-    // Initialize server-rendered multi-line fields
+    // Initialize server-rendered multi-line fields for this specific partial view
     $("[data-ml-field='true']").each(function () {
         var $wrapper = $(this);
         var ro = $wrapper.data("readonly") === true || $wrapper.data("readonly") === "true";
-
-        // Init Kendo on existing server-rendered lines
         $wrapper.find("[data-ml-kendo]").each(function () {
-            initMlKendoWidget($(this), $(this).data("ml-kendo"), ro);
+            window.BprMultiLineManager.initWidget($(this), $(this).data("ml-kendo"), ro);
         });
-
-        updateMlState($wrapper);
-    });
-
-    // Event: Add button click
-    $(document).on("click", ".bpr-ml-add", function () {
-        var $wrapper = $(this).closest(".bpr-ml-wrapper");
-        addMlLine($wrapper, "");
-    });
-
-    // Event: Remove button click
-    $(document).on("click", ".bpr-ml-rm", function () {
-        var $wrapper = $(this).closest(".bpr-ml-wrapper");
-        var $line = $(this).closest(".bpr-ml-line");
-        removeMlLine($wrapper, $line);
-    });
-
-    // Event: Count dropdown change
-    $(document).on("change", ".bpr-ml-count-dd", function () {
-        var $wrapper = $(this).closest(".bpr-ml-wrapper");
-        var targetCount = parseInt($(this).val()) || 0;
-        setMlLineCount($wrapper, targetCount);
+        window.BprMultiLineManager.updateState($wrapper);
     });
 
     if (!isRO) {

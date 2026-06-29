@@ -9,18 +9,18 @@ namespace redesign_ui_bpr.Controllers
     [Route("Bpr")]
     public class BprController : Controller
     {
+        // Helper untuk convert IEnumerable ke List string
         private List<string> toStringList(IEnumerable<string> items)
         {
             return items.ToList();
         }
 
+        // Mengembalikan daftar mock data transaksi BPR
         private List<BprTransaction> getMockTransactions()
         {
             var list = new List<BprTransaction>();
 
-            // ==========================================
             // PROJECT 1: Eksplorasi Wilayah Timur
-            // ==========================================
             list.Add(new BprTransaction {
                 TransactionId   = 323201, PrevStatusId    = 0, TaskId = 1,
                 Title           = "Inisiasi & Registrasi BPR", Description = "Pendaftaran awal Pra Pengusulan NBD — Eksplorasi Wilayah Timur.",
@@ -107,9 +107,7 @@ namespace redesign_ui_bpr.Controllers
                 NextActionUsers = toStringList(new string[] { })
             });
 
-            // ==========================================
             // PROJECT 2: Pengembangan Sumur NBD - Blok Rokan Raya
-            // ==========================================
             list.Add(new BprTransaction {
                 TransactionId   = 400101, PrevStatusId    = 0, TaskId = 11,
                 Title           = "Inisiasi Pengembangan Sumur Rokan", Description = "Pendaftaran usulan sumur pengembangan NBD di area Blok Rokan Raya.",
@@ -161,9 +159,7 @@ namespace redesign_ui_bpr.Controllers
                 NextActionUsers = toStringList(new string[] { "Kementerian LHK", "Gov Rel Officer" })
             });
 
-            // ==========================================
             // PROJECT 3: Akuisisi Lahan & Fasilitas - Zona Mahakam
-            // ==========================================
             list.Add(new BprTransaction {
                 TransactionId   = 500201, PrevStatusId    = 0, TaskId = 21,
                 Title           = "Pendaftaran Akuisisi Lahan Mahakam", Description = "Inisiasi proyek pengadaan lahan untuk pembangunan fasilitas pemrosesan gas.",
@@ -201,9 +197,7 @@ namespace redesign_ui_bpr.Controllers
                 NextActionUsers = toStringList(new string[] { })
             });
 
-            // ==========================================
             // PROJECT 4: Reaktivasi Sumur Tua - Lapangan Jambi
-            // ==========================================
             list.Add(new BprTransaction {
                 TransactionId   = 600301, PrevStatusId    = 0, TaskId = 31,
                 Title           = "Reaktivasi Sumur Idle Jambi", Description = "Pengusulan workover sumur-sumur tua (idle well) untuk peningkatan produksi.",
@@ -268,9 +262,7 @@ namespace redesign_ui_bpr.Controllers
                 NextActionUsers = toStringList(new string[] { "Vendor Transportasi" })
             });
 
-            // ==========================================
             // PROJECT 5: Pembangunan Pipa Transmisi Gas - Gresik
-            // ==========================================
             list.Add(new BprTransaction {
                 TransactionId   = 700101, PrevStatusId    = 0, TaskId = 41,
                 Title           = "Proyek Pipa Transmisi Gresik", Description = "Pembangunan pipa gas bertekanan tinggi sepanjang 150 km.",
@@ -279,9 +271,7 @@ namespace redesign_ui_bpr.Controllers
                 NextActionUsers = toStringList(new string[] { "Board of Directors" })
             });
 
-            // ==========================================
-            // PROJECT 6: Parallel Children Example (Pengembangan Fitur NBD)
-            // ==========================================
+            // PROJECT 6: Pengembangan Fitur NBD
             list.Add(new BprTransaction {
                 TransactionId   = 800101, PrevStatusId    = 0, TaskId = 51,
                 Title           = "Inisiasi Fitur Paralel", Description = "Root project untuk demonstrasi child yang paralel.",
@@ -321,6 +311,25 @@ namespace redesign_ui_bpr.Controllers
                 NextActionUsers = toStringList(new string[] { "Senior DBA" })
             });
 
+            // Compute IsParallel logic
+            var groupedByPrev = list.Where(t => t.PrevStatusId != 0).GroupBy(t => t.PrevStatusId);
+            foreach (var group in groupedByPrev)
+            {
+                if (group.Count() > 1)
+                {
+                    foreach (var item in group)
+                    {
+                        item.IsParallel = true;
+                    }
+                }
+            }
+
+            // Compute IsParentTask logic
+            foreach (var trx in list)
+            {
+                trx.IsParentTask = list.Any(x => x.PrevStatusId == trx.TransactionId);
+            }
+
             return list;
         }
 
@@ -328,16 +337,16 @@ namespace redesign_ui_bpr.Controllers
         {
             var list = new List<BprColumnDetail>();
 
-            list.Add(new BprColumnDetail { ColumnPropId = 1, ColumnProperty = "Kategori Dampak", ColumnPropFormName = "kategori_dampak", ColumnPropType = "select", SectionName = "Deskripsi A \u2014 Identifikasi Risiko", SectionOrder = 1, IsMultiLine = true });
-            list.Add(new BprColumnDetail { ColumnPropId = 2, ColumnProperty = "Kejadian Resiko", ColumnPropFormName = "kejadian_resiko", ColumnPropType = "select", SectionName = "Deskripsi A \u2014 Identifikasi Risiko", SectionOrder = 1, IsMultiLine = true });
-            list.Add(new BprColumnDetail { ColumnPropId = 3, ColumnProperty = "Penyebab Resiko", ColumnPropFormName = "penyebab_resiko", ColumnPropType = "select", SectionName = "Deskripsi A \u2014 Identifikasi Risiko", SectionOrder = 1, IsMultiLine = true });
+            list.Add(new BprColumnDetail { ColumnPropId = 1, ColumnProperty = "Kategori Dampak", ColumnPropFormName = "kategori_dampak", DataType = BprFieldType.Dropdown, Options = new List<string> { "Qualitative", "Quantitative", "Reputational" }, SectionName = "Deskripsi A \u2014 Identifikasi Risiko", SectionOrder = 1, IsArray = true, HeaderColor = "#106DB6" });
+            list.Add(new BprColumnDetail { ColumnPropId = 2, ColumnProperty = "Kejadian Resiko", ColumnPropFormName = "kejadian_resiko", DataType = BprFieldType.Text, SectionName = "Deskripsi A \u2014 Identifikasi Risiko", SectionOrder = 1, IsArray = true, HeaderColor = "#106DB6" });
+            list.Add(new BprColumnDetail { ColumnPropId = 3, ColumnProperty = "Penyebab Resiko", ColumnPropFormName = "penyebab_resiko", DataType = BprFieldType.LongText, SectionName = "Deskripsi A \u2014 Identifikasi Risiko", SectionOrder = 1, IsArray = true, HeaderColor = "#106DB6" });
 
-            list.Add(new BprColumnDetail { ColumnPropId = 4, ColumnProperty = "Deskripsi Dampak", ColumnPropFormName = "deskripsi_dampak", ColumnPropType = "select", SectionName = "Deskripsi B \u2014 Penilaian Dampak", SectionOrder = 2 });
-            list.Add(new BprColumnDetail { ColumnPropId = 5, ColumnProperty = "Pengisian LPO (bbls)", ColumnPropFormName = "pengisian_lpo", ColumnPropType = "number", SectionName = "Deskripsi B \u2014 Penilaian Dampak", SectionOrder = 2 });
-            list.Add(new BprColumnDetail { ColumnPropId = 6, ColumnProperty = "Nilai Dampak", ColumnPropFormName = "nilai_dampak", ColumnPropType = "currency", SectionName = "Deskripsi B \u2014 Penilaian Dampak", SectionOrder = 2 });
+            list.Add(new BprColumnDetail { ColumnPropId = 4, ColumnProperty = "Deskripsi Dampak", ColumnPropFormName = "deskripsi_dampak", DataType = BprFieldType.RichText, SectionName = "Deskripsi B \u2014 Penilaian Dampak", SectionOrder = 2, HeaderColor = "#ABC437" });
+            list.Add(new BprColumnDetail { ColumnPropId = 5, ColumnProperty = "Pengisian LPO (bbls)", ColumnPropFormName = "pengisian_lpo", DataType = BprFieldType.Number, SectionName = "Deskripsi B \u2014 Penilaian Dampak", SectionOrder = 2, HeaderColor = "#ABC437" });
+            list.Add(new BprColumnDetail { ColumnPropId = 6, ColumnProperty = "Nilai Dampak", ColumnPropFormName = "nilai_dampak", DataType = BprFieldType.Currency, SectionName = "Deskripsi B \u2014 Penilaian Dampak", SectionOrder = 2, HeaderColor = "#ABC437" });
 
-            list.Add(new BprColumnDetail { ColumnPropId = 7, ColumnProperty = "Scale - Impact", ColumnPropFormName = "scale_impact", ColumnPropType = "select", SectionName = "Deskripsi C \u2014 Skala & Probabilitas Risiko", SectionOrder = 3 });
-            list.Add(new BprColumnDetail { ColumnPropId = 8, ColumnProperty = "Scale - Probability", ColumnPropFormName = "scale_probability", ColumnPropType = "select", SectionName = "Deskripsi C \u2014 Skala & Probabilitas Risiko", SectionOrder = 3 });
+            list.Add(new BprColumnDetail { ColumnPropId = 7, ColumnProperty = "Scale - Impact", ColumnPropFormName = "scale_impact", DataType = BprFieldType.Dropdown, Options = new List<string> { "1", "2", "3", "4", "5" }, SectionName = "Deskripsi C \u2014 Skala & Probabilitas Risiko", SectionOrder = 3, HeaderColor = "#5A595D" });
+            list.Add(new BprColumnDetail { ColumnPropId = 8, ColumnProperty = "Scale - Probability", ColumnPropFormName = "scale_probability", DataType = BprFieldType.Dropdown, Options = new List<string> { "1", "2", "3", "4", "5" }, SectionName = "Deskripsi C \u2014 Skala & Probabilitas Risiko", SectionOrder = 3, HeaderColor = "#5A595D" });
 
             return list;
         }
@@ -371,12 +380,15 @@ namespace redesign_ui_bpr.Controllers
             return list;
         }
 
+        // Endpoint utama untuk halaman Index BPR
         [Route("~/")]
         [Route("")]
         [Route("Index")]
         public IActionResult Index()
         {
             ViewData["Title"] = "BPR - Pra Pengusulan NBD";
+            
+            // Ambil semua mock data transaksi lalu pisahkan yang parent
             var allTransactions = getMockTransactions();
             var parents = allTransactions.Where(x => x.PrevStatusId == 0).ToList();
             var model = new BprIndexViewModel
@@ -387,6 +399,7 @@ namespace redesign_ui_bpr.Controllers
             return View(model);
         }
 
+        // Mengambil rantai silsilah (ancestor) dari sebuah transaksi
         [HttpGet("GetAncestorChain")]
         public IActionResult GetAncestorChain([FromQuery] int transactionId)
         {
@@ -413,6 +426,7 @@ namespace redesign_ui_bpr.Controllers
             return Json(new { ancestors = ancestors, children = children });
         }
 
+        // Mengambil detail transaksi BPR untuk ditampilkan di sisi kanan UI (Partial View)
         [HttpGet("GetTransactionDetail")]
         public IActionResult GetTransactionDetail([FromQuery] int parentId)
         {
@@ -434,14 +448,14 @@ namespace redesign_ui_bpr.Controllers
                 .ToList();
 
             var formSections = getMockColumnDetails()
-                .GroupBy(c => new { c.SectionOrder, c.SectionName })
+                .GroupBy(c => new { c.SectionOrder, c.SectionName, c.HeaderColor })
                 .OrderBy(g => g.Key.SectionOrder)
                 .Select(g => new BprFormSection {
                     SectionName = g.Key.SectionName,
                     SectionOrder = g.Key.SectionOrder,
+                    HeaderColor = g.Key.HeaderColor,
                     Columns = g.ToList()
-                })
-                .ToList();
+                }).ToList();
 
             var model = new BprDetailViewModel {
                 Parent = parentOpt,
@@ -453,6 +467,7 @@ namespace redesign_ui_bpr.Controllers
             return PartialView("_TransactionDetailPartial", model);
         }
 
+        // Menyimpan submission data/komentar dari user
         [HttpPost("Submit")]
         public IActionResult Submit([FromForm] int parentId, [FromForm] string status, [FromForm] string comment)
         {

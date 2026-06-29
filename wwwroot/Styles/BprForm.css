@@ -1,16 +1,24 @@
 :root {
-    --primary-color: #0F172A;
-    --primary-light: #1E293B;
-    --accent-color: #2563EB;
-    --accent-hover: #1D4ED8;
-    --bg-color: #F8FAFC;
+    /* Pertamina Standard Colors */
+    --pertamina-green: #ABC437;
+    --pertamina-blue: #106DB6;
+    --pertamina-gray: #5A595D;
+    --pertamina-red: #EC1E33; /* Adjusted from #EC1E3 */
+    --pertamina-light: #FBFBFB;
+
+    /* Theme Mapping */
+    --primary-color: var(--pertamina-blue);
+    --primary-light: var(--pertamina-blue);
+    --accent-color: var(--pertamina-green);
+    --accent-hover: #9ab02c; /* Darker shade of Pertamina Green */
+    --bg-color: var(--pertamina-light);
     --card-bg: #FFFFFF;
     --text-main: #111827;
-    --text-muted: #6B7280;
+    --text-muted: var(--pertamina-gray);
     --border-color: #E2E8F0;
-    --success-color: #10B981;
+    --success-color: var(--pertamina-green);
     --warning-color: #F59E0B;
-    --danger-color: #EF4444;
+    --danger-color: var(--pertamina-red);
 }
 
 body {
@@ -72,7 +80,8 @@ body {
 
 .isea-main-content {
     padding: 24px;
-    max-width: 1600px;
+    max-width: 100%;
+    box-sizing: border-box;
     margin: 0 auto;
 }
 
@@ -324,7 +333,7 @@ body {
 }
 
 .bpr-section-header {
-    background: #F1F5F9;
+    background: var(--pertamina-light);
     padding: 12px 16px;
     font-weight: 600;
     border-bottom: 1px solid var(--border-color);
@@ -373,7 +382,7 @@ body {
 
 .bpr-input-text:focus, .bpr-input-number:focus, .bpr-select:focus, .bpr-textarea:focus {
     outline: none;
-    border: 2px solid #1e40af;
+    border: 2px solid var(--pertamina-blue);
     padding: 7px 11px;
     box-shadow: 0 0 0 3px rgba(30,64,175,0.1);
 }
@@ -385,7 +394,7 @@ body {
 }
 
 .bpr-currency-prefix {
-    background: #F1F5F9;
+    background: var(--pertamina-light);
     padding: 8px 12px;
     border: 1px solid var(--border-color);
     border-right: none;
@@ -469,7 +478,7 @@ body {
 
 /* =================================================================
    BPR DETAIL PANEL — Style Guide
-   Warna utama: #4472C4 (soft corporate blue)
+   Warna utama: var(--pertamina-blue) (soft corporate blue)
    Font: Arial, Helvetica, sans-serif (mengikuti proyek)
    ================================================================= */
 
@@ -483,12 +492,12 @@ body {
 .k-grid .k-grid-header .k-column-header,
 .k-grid .k-grid-header td,
 div.k-grid-header th {
-    background-color: #4472C4 !important;
-    background: #4472C4 !important;
+    background-color: var(--pertamina-blue) !important;
+    background: var(--pertamina-blue) !important;
     color: #ffffff !important;
     font-weight: bold !important;
     font-size: 11px !important;
-    border-color: #3a63ad !important;
+    border-color: var(--pertamina-blue) !important;
     padding: 9px 12px !important;
     text-transform: uppercase !important;
     letter-spacing: 0.04em !important;
@@ -500,7 +509,7 @@ div.k-grid-header th {
 .k-grid-header .k-column-title:hover,
 .k-grid-header .k-cell-inner:hover { color: #ffffff !important; background: none !important; }
 .k-grid-header th:hover,
-.k-grid-header .k-header:hover { background-color: #4472C4 !important; background: #4472C4 !important; }
+.k-grid-header .k-header:hover { background-color: var(--pertamina-blue) !important; background: var(--pertamina-blue) !important; }
 .k-grid tbody tr:hover > td { background-color: #e8f0fb !important; }
 .k-grid tbody tr:nth-child(even) > td { background-color: #f5f8ff !important; }
 .k-grid td { padding: 6px 10px !important; border-color: #ddd !important; }
@@ -509,38 +518,38 @@ div.k-grid-header th {
 .k-panelbar { border: none !important; background: transparent !important; }
 .k-panelbar > .k-item > .k-link,
 .k-panelbar > .k-panelbar-item > .k-link {
-    background-color: #4472C4 !important;
-    background: #4472C4 !important;
+    background-color: var(--pertamina-blue) !important;
+    background: var(--pertamina-blue) !important;
     color: #ffffff !important;
     font-weight: bold !important;
     font-size: 11px !important;
     padding: 10px 16px !important;
-    border-bottom: 1px solid #3a63ad !important;
+    border-bottom: 1px solid var(--pertamina-blue) !important;
     border-radius: 0 !important;
     letter-spacing: 0.04em !important;
     text-transform: uppercase !important;
 }
 .k-panelbar > .k-item > .k-link:hover,
-.k-panelbar > .k-panelbar-item > .k-link:hover { background-color: #4472C4 !important; background: #4472C4 !important; color: #ffffff !important; }
+.k-panelbar > .k-panelbar-item > .k-link:hover { background-color: var(--pertamina-blue) !important; background: var(--pertamina-blue) !important; color: #ffffff !important; }
 .k-panelbar > .k-item.k-expanded > .k-link,
 .k-panelbar > .k-panelbar-item.k-expanded > .k-link,
-.k-panelbar > .k-item > .k-link.k-selected { background-color: #3a63ad !important; background: #3a63ad !important; color: #ffffff !important; }
+.k-panelbar > .k-item > .k-link.k-selected { background-color: var(--pertamina-blue) !important; background: var(--pertamina-blue) !important; color: #ffffff !important; }
 .k-panelbar > .k-item > .k-link .k-icon,
 .k-panelbar > .k-item > .k-link .k-svg-icon { color: #ffffff !important; }
 .k-panelbar-content, .k-panelbar > .k-item > .k-group { background: #fff !important; border: none !important; padding: 0 !important; }
 
 /* ── Kendo Inputs ── */
 .k-input, .k-picker { border: 1px solid #ccc !important; border-radius: 3px !important; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important; font-size: 12px !important; }
-.k-input:hover, .k-picker:hover { border-color: #0054a6 !important; }
-.k-focus, .k-input:focus-within, .k-picker:focus-within { border-color: #0054a6 !important; box-shadow: 0 0 0 2px rgba(0,84,166,0.15) !important; outline: none !important; }
-.k-list-item.k-selected { background: #0054a6 !important; color: #fff !important; }
+.k-input:hover, .k-picker:hover { border-color: var(--pertamina-blue) !important; }
+.k-focus, .k-input:focus-within, .k-picker:focus-within { border-color: var(--pertamina-blue) !important; box-shadow: 0 0 0 2px rgba(0,84,166,0.15) !important; outline: none !important; }
+.k-list-item.k-selected { background: var(--pertamina-blue) !important; color: #fff !important; }
 .k-list-item:hover:not(.k-selected) { background: #e8f0fb !important; }
 .k-popup { border-radius: 3px !important; box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important; border: 1px solid #ccc !important; }
 
 /* ── Kendo Buttons ── */
 .k-button { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important; font-size: 12px !important; border-radius: 3px !important; padding: 6px 16px !important; font-weight: bold !important; }
-.k-button-solid-primary { background: #0054a6 !important; border-color: #0054a6 !important; color: #fff !important; }
-.k-button-solid-primary:hover { background: #003f80 !important; border-color: #003f80 !important; }
+.k-button-solid-primary { background: var(--pertamina-blue) !important; border-color: var(--pertamina-blue) !important; color: #fff !important; }
+.k-button-solid-primary:hover { background: var(--pertamina-blue) !important; border-color: var(--pertamina-blue) !important; }
 .k-button-solid-base { background: #e8e8e8 !important; border-color: #999 !important; color: #333 !important; }
 .k-button-solid-base:hover { background: #d0d0d0 !important; }
 
@@ -565,7 +574,7 @@ div.k-grid-header th {
 .bpr-info-card {
     background: #f5f8ff;
     border: 1px solid #e2e8f0;
-    border-left: 4px solid #0054a6;
+    border-left: 4px solid var(--pertamina-blue);
     border-radius: 6px;
     padding: 12px 16px;
     margin-bottom: 14px;
@@ -589,7 +598,7 @@ div.k-grid-header th {
 .bpr-tx-badge {
     display: inline-block;
     background: #dce7f8;
-    color: #003f80;
+    color: var(--pertamina-blue);
     border-radius: 3px;
     padding: 1px 8px;
     font-size: 11px;
@@ -621,7 +630,7 @@ div.k-grid-header th {
     margin-bottom: 6px;
     display: flex; align-items: center; gap: 6px;
 }
-.bpr-blk-title i { color: #0054a6; }
+.bpr-blk-title i { color: var(--pertamina-blue); }
 
 /* ── PanelBar wrapper ── */
 .bpr-pb-wrap {
@@ -690,7 +699,7 @@ div.k-grid-header th {
     box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
 .bpr-action-card-hdr {
-    background: #4472C4;
+    background: var(--pertamina-blue);
     color: #ffffff;
     font-size: 11px;
     font-weight: bold;
@@ -699,9 +708,33 @@ div.k-grid-header th {
     padding: 10px 16px;
     display: flex; align-items: center; gap: 6px;
 }
-.bpr-action-card.readonly .bpr-action-card-hdr { background: #3a8f5c; }
+.bpr-action-card.readonly .bpr-action-card-hdr { background: var(--pertamina-green); }
 .bpr-action-body { padding: 14px 16px; background: #fff; }
-.bpr-action-body .bpr-fg { padding: 0; background: transparent; }
+.bpr-action-body .bpr-fg { padding: 0 24px; background: transparent; grid-template-columns: 1fr; }
+
+/* ── Kendo Editor Toolbar Selected State ── */
+.k-editor-toolbar .k-tool.k-state-selected,
+.k-editor-toolbar .k-tool.k-selected,
+.k-editor-toolbar .k-button.k-state-selected,
+.k-editor-toolbar .k-button.k-selected,
+.k-editor-toolbar .k-state-active,
+.k-editor-toolbar .k-toggle-button.k-selected,
+.k-editor .k-toolbar .k-button.k-selected,
+.k-editor .k-toolbar .k-button.k-state-selected,
+.k-editor .k-toolbar .k-tool.k-selected,
+.k-editor .k-toolbar .k-tool.k-state-selected {
+    background-color: #dce7f8 !important;
+    border-color: var(--pertamina-blue) !important;
+    color: var(--pertamina-blue) !important;
+    box-shadow: inset 0 0 3px rgba(0,84,166,0.3) !important;
+}
+.k-editor-toolbar .k-tool:hover,
+.k-editor-toolbar .k-button:hover,
+.k-editor .k-toolbar .k-button:hover,
+.k-editor .k-toolbar .k-tool:hover {
+    background-color: #f0f4fa !important;
+}
+
 
 /* Comment textarea */
 .bpr-comment-ta {
@@ -712,7 +745,7 @@ div.k-grid-header th {
     color: #000; background: #fff;
     resize: vertical; box-sizing: border-box;
 }
-.bpr-comment-ta:focus { outline: none; border-color: #0054a6; box-shadow: 0 0 0 2px rgba(0,84,166,0.12); }
+.bpr-comment-ta:focus { outline: none; border-color: var(--pertamina-blue); box-shadow: 0 0 0 2px rgba(0,84,166,0.12); }
 .bpr-comment-ta::placeholder { color: #aaa; }
 
 /* Comment readonly */
@@ -732,8 +765,8 @@ div.k-grid-header th {
 /* Files */
 .bpr-files-box { border: 1px solid #ddd; border-radius: 3px; padding: 10px 14px; max-width: 560px; }
 .bpr-files-title { font-size: 10px; font-weight: bold; color: #555; margin-bottom: 6px; text-transform: uppercase; }
-.bpr-file-link { display: flex; align-items: center; gap: 6px; color: #0054a6; text-decoration: none; font-size: 12px; }
-.bpr-file-link:hover { text-decoration: underline; color: #003f80; }
+.bpr-file-link { display: flex; align-items: center; gap: 6px; color: var(--pertamina-blue); text-decoration: none; font-size: 12px; }
+.bpr-file-link:hover { text-decoration: underline; color: var(--pertamina-blue); }
 
 /* ── Multi-Line Form Input ── */
 .bpr-ml-wrapper {
@@ -743,7 +776,7 @@ div.k-grid-header th {
     gap: 4px;
     background: #fafcff;
     border: 1px solid #e2e8f0;
-    border-left: 3px solid #4472C4;
+    border-left: 3px solid var(--pertamina-blue);
     border-radius: 8px;
     padding: 14px 16px;
 }
@@ -788,11 +821,11 @@ div.k-grid-header th {
 }
 .bpr-ml-count-dd:focus {
     outline: none;
-    border-color: #0054a6;
+    border-color: var(--pertamina-blue);
     box-shadow: 0 0 0 2px rgba(0,84,166,0.12);
 }
 .bpr-ml-count-dd:disabled {
-    background: #f1f5f9;
+    background: var(--pertamina-light);
     color: #94a3b8;
     cursor: default;
 }
@@ -814,7 +847,7 @@ div.k-grid-header th {
 .bpr-ml-num {
     width: 24px;
     height: 24px;
-    background: #4472C4;
+    background: var(--pertamina-blue);
     color: #fff;
     border-radius: 50%;
     display: flex;
@@ -851,7 +884,7 @@ div.k-grid-header th {
 }
 .bpr-ml-input input[type="text"]:focus {
     outline: none;
-    border-color: #0054a6;
+    border-color: var(--pertamina-blue);
     box-shadow: 0 0 0 2px rgba(0,84,166,0.12);
 }
 .bpr-ml-rm {
@@ -900,8 +933,8 @@ div.k-grid-header th {
     transition: all 0.2s;
 }
 .bpr-ml-add:hover {
-    border-color: #4472C4;
-    color: #4472C4;
+    border-color: var(--pertamina-blue);
+    color: var(--pertamina-blue);
     background: #f0f5ff;
 }
 .bpr-ml-add:disabled {

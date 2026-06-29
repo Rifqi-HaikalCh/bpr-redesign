@@ -20,7 +20,9 @@ body {
     padding: 0 10px;
 }
 .classic-sidebar {
-    width: 320px;
+    min-width: 330px;
+    width: fit-content;
+    max-width: 60vw;
     background-color: transparent;
     flex-shrink: 0;
     transition: width 0.3s ease-in-out, min-width 0.3s ease-in-out;
@@ -42,7 +44,7 @@ body {
     overflow: hidden;
 }
 .classic-header-blue {
-    background-color: #4472C4;
+    background-color: #106DB6;
     color: #fff;
     font-weight: bold;
     font-size: 12px;
@@ -55,6 +57,8 @@ body {
     justify-content: space-between;
 }
 .cuc-card {
+    width: 290px;
+    box-sizing: border-box;
     border: 1px solid #ccc;
     border-radius: 8px;
     background-color: #fff;
@@ -65,10 +69,11 @@ body {
     color: #000;
     overflow: hidden;
 }
-.cuc-card.border-green { border: 2px solid #8CC63F; }
+.cuc-card.border-green { border: 2px solid #ABC437; }
 .cuc-card.border-orange { border: 2px solid #f59e0b; }
 
 .cuc-top {
+    position: relative;
     display: flex;
     padding: 8px 12px;
 }
@@ -91,7 +96,7 @@ body {
     margin: 0;
 }
 .cuc-blue-banner {
-    background-color: #4472C4;
+    background-color: #106DB6;
     color: #fff;
     padding: 6px 8px;
     font-weight: bold;
@@ -104,15 +109,9 @@ body {
 }
 
 .cuc-expanded-content {
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    border-top: 1px solid transparent;
-    transition: max-height 0.4s ease-in-out, opacity 0.3s ease-in-out, border-color 0.4s ease;
-}
-.cuc-card:hover .cuc-expanded-content {
-    max-height: 500px;
+    max-height: none;
     opacity: 1;
+    overflow: visible;
     border-top: 1px solid #ddd;
 }
 
@@ -126,11 +125,11 @@ body {
     justify-content: space-between;
 }
 .cuc-file-name {
-    color: #0054a6;
+    color: #106DB6;
     max-width: 200px;
 }
 .cuc-dark-banner {
-    background-color: #3a63ad;
+    background-color: #106DB6;
     color: #fff;
     padding: 4px 8px;
     display: flex;
@@ -145,9 +144,6 @@ body {
     line-height: 1.4;
 }
 
-/* ══════════════════════════════════════════════
-   Hierarchy Tree — Vertical connector design
-   ══════════════════════════════════════════════ */
 .hierarchy-tree-scroll {
     overflow-x: auto;
     overflow-y: auto;
@@ -177,7 +173,6 @@ body {
     min-width: 100%;
 }
 
-/* ── Nested Hierarchy Tree CSS ── */
 .tc-root {
     position: relative;
 }
@@ -232,9 +227,8 @@ body {
     margin-bottom: 0 !important;
 }
 
-/* ── Parent / Root Card — elegant distinction ── */
 .cuc-card.is-root-parent {
-    border-left: 5px solid #4472C4 !important;
+    border-left: 5px solid #106DB6 !important;
     background: linear-gradient(135deg, #f8faff 0%, #ffffff 60%);
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0,0,0,0.04);
     position: relative;
@@ -246,19 +240,18 @@ body {
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, #4472C4, #6b9be8, #4472C4);
+    background: linear-gradient(90deg, #106DB6, #6b9be8, #106DB6);
     border-radius: 8px 8px 0 0;
 }
 .cuc-card.is-root-parent .cuc-top {
     background: linear-gradient(135deg, #f0f5ff 0%, transparent 100%);
 }
 .cuc-card.is-root-parent .cuc-blue-banner {
-    background: linear-gradient(135deg, #4472C4, #3a63ad);
+    background: linear-gradient(135deg, #106DB6, #106DB6);
     font-size: 12px;
     letter-spacing: 0.02em;
 }
 
-/* ── Ancestor Card — compact & muted ── */
 .cuc-card.is-ancestor {
     opacity: 0.75;
     transition: opacity 0.2s, box-shadow 0.2s;
@@ -268,28 +261,56 @@ body {
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
-/* ── Selected / Active Card ── */
-.cuc-card.is-selected {
+.cuc-card.active {
     background: #ffffff;
     transform: scale(1.02);
     z-index: 10;
     position: relative;
+    border-width: 2px !important;
 }
-.cuc-card.border-green.is-selected {
-    box-shadow: 0 0 0 2px #8CC63F, 0 8px 20px rgba(140, 198, 63, 0.35);
+.cuc-card.border-green.active {
+    border-color: #ABC437 !important;
+    box-shadow: 0 0 0 3px rgba(171, 196, 55, 0.4), 0 8px 25px rgba(171, 196, 55, 0.45);
 }
-.cuc-card.border-orange.is-selected {
-    box-shadow: 0 0 0 2px #f59e0b, 0 8px 20px rgba(245, 158, 11, 0.35);
+.cuc-card.border-orange.active {
+    border-color: #f59e0b !important;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.4), 0 8px 25px rgba(245, 158, 11, 0.45);
 }
+
+.status-bullet {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 12px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    z-index: 5;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.status-bullet.bg-green { background-color: #ABC437; }
+.status-bullet.bg-orange { background-color: #f59e0b; }
+
 
 #sidebar-roots {
     display: block;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    overflow-x: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+    padding-bottom: 64px;
+    width: max-content;
+    min-width: 100%;
 }
 #sidebar-roots .cuc-card {
     margin-bottom: 16px !important;
 }
+#sidebar-roots .inline-children-container .cuc-card {
+    margin-bottom: 0 !important;
+}
 
-/* ── Children separator ── */
 .children-separator {
     display: flex;
     align-items: center;
@@ -319,7 +340,6 @@ body {
     animation: fadeSlideIn 0.3s ease-out;
 }
 
-/* Level indicator chip */
 .level-chip {
     display: inline-flex;
     align-items: center;
@@ -333,7 +353,6 @@ body {
     margin-left: 4px;
 }
 
-/* ── Full Tree CSS ── */
 .bpr-tab-btn {
     flex: 1;
     background: transparent;
@@ -350,9 +369,9 @@ body {
     gap: 6px;
 }
 .bpr-tab-btn.active {
-    background: #4472C4;
+    background: #106DB6;
     color: #fff;
-    border-color: #4472C4;
+    border-color: #106DB6;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 .bpr-tab-btn:not(.active):hover {
@@ -406,7 +425,6 @@ body {
     display: none;
 }
 
-/* ── Org Tree Layout CSS ── */
 .classic-sidebar.full-width-mode {
     width: 100% !important;
     max-width: 100% !important;
@@ -483,9 +501,17 @@ body {
     align-items: center;
 }
 
+.classic-detail-container {
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
 </style>
 
+<!-- Wrapper utama untuk header halaman -->
 <div style="padding: 10px 10px 0 10px; display: flex; align-items: center; gap: 12px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <!-- Tombol untuk toggle sidebar kiri -->
     <button id="toggleSidebarBtn" type="button">
         <i class="fa-solid fa-bars"></i>
     </button>
@@ -498,21 +524,24 @@ body {
     @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AllTransactions))
 </script>
 
+<!-- Container utama yang membungkus sidebar dan konten detail -->
 <div class="classic-wrapper" style="margin-top: 10px;">
     
+    <!-- Sidebar di sebelah kiri yang berisi list transaksi -->
     <div class="classic-sidebar" id="sidebarPanel">
+        <!-- Tab navigasi untuk mengganti tampilan sidebar -->
         <div class="sidebar-tabs" style="display: flex; gap: 8px; margin-bottom: 12px;">
             <button id="tab-roots" class="bpr-tab-btn active"><i class="fa-solid fa-list-ul"></i> Root List</button>
             <button id="tab-all" class="bpr-tab-btn"><i class="fa-solid fa-sitemap"></i> View All</button>
         </div>
-        <div id="sidebar-roots" style="max-height: 700px; overflow-y: auto; padding-right: 4px;">
+        <div id="sidebar-roots">
             @foreach (var trx in Model.ParentTransactions)
             {
                 var borderClass = trx.StatusTask.ToString() == "Done" ? "border-green" : "border-orange";
                 var bgClass = trx.StatusTask.ToString() == "Done" ? "bg-green" : "bg-orange";
                 <div class="cuc-card parent-btn @borderClass" data-id="@trx.TransactionId">
-                    
                     <div class="cuc-top">
+                        <div class="status-bullet @bgClass"></div>
                         <div class="cuc-step">@trx.Step</div>
                         <div class="cuc-times-box">
                             <span style="font-size: 9px; color: #888; font-weight: normal;">TX-ID: @trx.TransactionId</span><br/>
@@ -576,20 +605,13 @@ body {
             }
         </div>
         
-        <div id="sidebar-drilldown" style="display: none;">
-            <button id="btnBackToRoot" style="width: 100%; margin-bottom: 12px; padding: 8px; cursor: pointer; border: 1px solid #cbd5e1; border-radius: 6px; background: #f1f5f9; font-weight: bold; font-size: 12px; color: #334155; box-shadow: 0 1px 2px rgba(0,0,0,0.05); transition: background 0.2s;">
-                <i class="fa-solid fa-arrow-up"></i> Kembali ke Awal (Root)
-            </button>
-            <div class="hierarchy-tree-scroll">
-                <div id="hierarchy-tree" class="hierarchy-tree-container"></div>
-            </div>
-        </div>
-        
-        <div id="sidebar-all-tree" style="display: none; max-height: 700px; overflow-y: auto; padding-right: 4px;" class="hierarchy-tree-scroll">
+        <!-- Container untuk hierarchical tree view (View All) -->
+        <div id="sidebar-all-tree" style="display: none; max-height: calc(100vh - 120px); overflow-y: auto; overflow-x: auto; padding-right: 12px;" class="hierarchy-tree-scroll">
             <div id="full-hierarchy-container" class="ft-root-wrap" style="padding-bottom: 20px; width: max-content;"></div>
         </div>
     </div>
 
+    <!-- Container area utama di sebelah kanan untuk menampilkan detail transaksi yang dipilih -->
     <div class="classic-detail-container" id="detail-container">
         <div class="bpr-loader-overlay" id="detail-empty-state">
             <i class="fa-regular fa-rectangle-list" style="font-size:2.8rem; color:#d1d5db;"></i>
@@ -602,12 +624,17 @@ body {
 
 </div>
 
+
+
 @section scripts {
     <script>
     $(document).ready(function () {
+        // Inisialisasi tombol toggle sidebar dengan Kendo UI
         $('#toggleSidebarBtn').kendoButton({
             themeColor: 'base'
         });
+        
+        // Event listener saat tombol sidebar di-klik
         $('#toggleSidebarBtn').on('click', function() {
             $('#sidebarPanel').toggleClass('collapsed');
         });
@@ -622,8 +649,7 @@ body {
             $('.bpr-tab-btn').removeClass('active');
             $(this).addClass('active');
             $('#sidebar-all-tree').hide();
-            $('#sidebar-drilldown').hide();
-            $('#sidebarPanel').removeClass('is-drilldown full-width-mode');
+            $('#sidebarPanel').removeClass('full-width-mode');
             $('#detail-container').show();
             $('#sidebar-roots').fadeIn(300);
         });
@@ -633,7 +659,6 @@ body {
             $('.bpr-tab-btn').removeClass('active');
             $(this).addClass('active');
             $('#sidebar-roots').hide();
-            $('#sidebar-drilldown').hide();
             $('#detail-container').hide();
             $('#sidebarPanel').addClass('full-width-mode');
             renderFullTree();
@@ -680,8 +705,9 @@ body {
             return html;
         }
 
-        // ─── Click handler for any transaction card ───
+        // Event listener saat card transaksi parent di klik di sidebar
         $('#sidebarPanel').on('click', '.parent-btn', function (e) {
+            // Jangan jalankan jika yang di-klik adalah konten yang diekspansi
             if ($(e.target).closest('.cuc-expanded-content').length > 0) return;
 
             var txId = $(this).data('id');
@@ -690,15 +716,14 @@ body {
             $('.parent-btn').removeClass('active');
             $(this).addClass('active');
 
-            // Show loading in detail panel
+            // Tampilkan state loading saat mengambil data detail
             container.html(
                 '<div class="bpr-loader-overlay">'
-                    + '<i class="fa-solid fa-spinner fa-spin" style="font-size:2.2rem;color:#0054a6;"></i>'
+                    + '<i class="fa-solid fa-spinner fa-spin" style="font-size:2.2rem;color:#106DB6;"></i>'
                     + '<div style="color:#6b7280;font-size:0.875rem;font-weight:500;margin-top:10px;">Memuat data transaksi...</div>'
                 + '</div>'
             );
 
-            // Load detail panel
             $.ajax({
                 url: '/Bpr/GetTransactionDetail',
                 type: 'GET',
@@ -717,24 +742,120 @@ body {
                 }
             });
 
-            // Load ancestor chain for sidebar hierarchy only if in Root tab
             if ($('#tab-all').hasClass('active')) {
-                // If in View All mode, switch to Root mode + Drilldown mode
-                $('.bpr-tab-btn').removeClass('active');
-                $('#tab-roots').addClass('active');
-                
-                $('#sidebar-all-tree').hide();
-                $('#sidebar-roots').hide();
-                $('#sidebarPanel').removeClass('full-width-mode');
-                $('#detail-container').show();
-                
-                loadAncestorTree(txId);
+                expandToTransaction(txId);
             } else if ($('#tab-roots').hasClass('active')) {
-                loadAncestorTree(txId);
+                var parentCard = $(this);
+                var isRoot = parentCard.closest('.inline-children-container').length === 0;
+                var trx = normalizeTrx(allTxData.find(function(x) { return (x.TransactionId || x.transactionId) === txId; }));
+                
+                if (trx && trx.IsParentTask) {
+                    var cardArea = isRoot ? parentCard : parentCard.closest('.tc-card-area');
+                    
+                    if (cardArea.next('.inline-children-container').length === 0) {
+                        if (isRoot) {
+                            $('#sidebar-roots .inline-children-container').stop(true, true).slideUp(300, function() { $(this).remove(); });
+                            $('#sidebar-roots > .parent-btn').not(parentCard).stop(true, true).slideUp(300);
+                            
+                            if ($('#btn-back-all-roots-container').length === 0) {
+                                var backBtn = '<div id="btn-back-all-roots-container" style="margin-bottom: 16px; display: none;"><button id="btn-back-all-roots" class="btn btn-sm btn-outline-secondary" style="font-size: 11px; padding: 4px 8px; border: 1px solid #cbd5e1; background: #f8faff; color: #475569; font-weight: 600; border-radius: 6px;"><i class="fa-solid fa-arrow-left" style="margin-right:4px;"></i> Back to All Roots</button></div>';
+                                $('#sidebar-roots').prepend(backBtn);
+                            }
+                            $('#btn-back-all-roots-container').stop(true, true).slideDown(300);
+                        }
+                        
+                        var level = isRoot ? 0 : parentCard.parents('.tc-children-wrapper').length;
+                        var childrenHtml = renderChildrenRecursive(txId, level);
+                        
+                        if (childrenHtml) {
+                            var wrapperHtml = '<div class="inline-children-container" style="display:none; ' + (isRoot ? 'padding-bottom: 12px; margin-top: -16px;' : 'margin-top: 0px;') + '">' + childrenHtml + '</div>';
+                            var newContainer = $(wrapperHtml).insertAfter(cardArea);
+                            newContainer.stop(true, true).animate({ height: 'toggle', opacity: 'toggle' }, 350);
+                        }
+                    } else {
+                        // Collapse
+                        cardArea.next('.inline-children-container').stop(true, true).animate({ height: 'toggle', opacity: 'toggle' }, 350, function() { $(this).remove(); });
+                        if (isRoot) {
+                            $('#sidebar-roots > .parent-btn').stop(true, true).slideDown(300);
+                            $('#btn-back-all-roots-container').stop(true, true).slideUp(300);
+                        }
+                    }
+                } else if (isRoot) {
+                    $('#sidebar-roots .inline-children-container').stop(true, true).slideUp(300, function() { $(this).remove(); });
+                    $('#sidebar-roots > .parent-btn').stop(true, true).slideDown(300);
+                    $('#btn-back-all-roots-container').stop(true, true).slideUp(300);
+                }
             }
         });
 
-        // ─── Normalize Transaction Object (Handle Camel vs Pascal Casing) ───
+        $('#sidebar-roots').on('click', '#btn-back-all-roots', function(e) {
+            e.stopPropagation();
+            $('#sidebar-roots .inline-children-container').stop(true, true).slideUp(300, function() { $(this).remove(); });
+            $('#sidebar-roots > .parent-btn').stop(true, true).slideDown(300);
+            $('#btn-back-all-roots-container').stop(true, true).slideUp(300);
+        });
+
+        function expandToTransaction(txId) {
+            var trx = normalizeTrx(allTxData.find(function(x) { return (x.TransactionId || x.transactionId) === txId; }));
+            if (!trx) return;
+
+            var path = [];
+            var current = trx;
+            while (current) {
+                path.unshift(current.TransactionId);
+                if (current.PrevStatusId === 0) break;
+                current = normalizeTrx(allTxData.find(function(x) { return (x.TransactionId || x.transactionId) === current.PrevStatusId; }));
+            }
+            if (path.length === 0) return;
+            var rootId = path[0];
+
+            $('#sidebar-all-tree').hide();
+            $('#sidebarPanel').removeClass('full-width-mode');
+            $('#detail-container').show();
+            $('#sidebar-roots').fadeIn(300);
+            
+            $('.bpr-tab-btn').removeClass('active');
+            $('#tab-roots').addClass('active');
+
+            var rootCard = $('#sidebar-roots > .parent-btn[data-id="' + rootId + '"]').first();
+            if (rootCard.length === 0) return;
+
+            $('#sidebar-roots .inline-children-container').remove();
+            $('#sidebar-roots > .parent-btn').not(rootCard).hide();
+
+            if ($('#btn-back-all-roots-container').length === 0) {
+                var backBtn = '<div id="btn-back-all-roots-container" style="margin-bottom: 16px;"><button id="btn-back-all-roots" class="btn btn-sm btn-outline-secondary" style="font-size: 11px; padding: 4px 8px; border: 1px solid #cbd5e1; background: #f8faff; color: #475569; font-weight: 600; border-radius: 6px;"><i class="fa-solid fa-arrow-left" style="margin-right:4px;"></i> Back to All Roots</button></div>';
+                $('#sidebar-roots').prepend(backBtn);
+            } else {
+                $('#btn-back-all-roots-container').show();
+            }
+
+            var rootTrx = normalizeTrx(allTxData.find(function(x) { return (x.TransactionId || x.transactionId) === rootId; }));
+            if (rootTrx && rootTrx.IsParentTask) {
+                var childrenHtml = renderChildrenRecursive(rootId, 0);
+                if (childrenHtml) {
+                    var wrapperHtml = '<div class="inline-children-container" style="padding-bottom: 12px; margin-top: -16px;">' + childrenHtml + '</div>';
+                    $(wrapperHtml).insertAfter(rootCard);
+                }
+            }
+
+            $('.parent-btn').removeClass('active');
+            var targetCard = $('#sidebar-roots .parent-btn[data-id="' + txId + '"]').last();
+            if (targetCard.length === 0) targetCard = rootCard;
+            targetCard.addClass('active');
+
+            setTimeout(function() {
+                var container = $('#sidebar-roots');
+                if (targetCard.length > 0) {
+                    var containerHeight = container.height();
+                    var cardHeight = targetCard.outerHeight() || 100;
+                    var scrollTop = targetCard.offset().top - container.offset().top + container.scrollTop() - (containerHeight / 2) + (cardHeight / 2);
+                    if (scrollTop < 0) scrollTop = 0;
+                    container.animate({scrollTop: scrollTop}, 300);
+                }
+            }, 100);
+        }
+
         function normalizeTrx(t) {
             if (!t) return t;
             return {
@@ -750,112 +871,114 @@ body {
                 CheckInDate: t.CheckInDate !== undefined ? t.CheckInDate : t.checkInDate,
                 CompleteDate: t.CompleteDate !== undefined ? t.CompleteDate : t.completeDate,
                 UpdatedBy: t.UpdatedBy !== undefined ? t.UpdatedBy : t.updatedBy,
-                NextActionUsers: t.NextActionUsers !== undefined ? t.NextActionUsers : t.nextActionUsers
+                NextActionUsers: t.NextActionUsers !== undefined ? t.NextActionUsers : t.nextActionUsers,
+                IsParallel: t.IsParallel !== undefined ? t.IsParallel : t.isParallel,
+                IsParentTask: t.IsParentTask !== undefined ? t.IsParentTask : t.isParentTask
             };
         }
 
-        // ─── Load full ancestor hierarchy tree ───
-        function loadAncestorTree(txId) {
-            $.ajax({
-                url: '/Bpr/GetAncestorChain',
-                type: 'GET',
-                data: { transactionId: txId },
-                success: function (data) {
-                    var normAncestors = data.ancestors ? data.ancestors.map(normalizeTrx) : [];
-                    var normChildren = data.children ? data.children.map(normalizeTrx) : [];
-                    buildHierarchyTree(normAncestors, normChildren, txId);
-                    $('#sidebar-roots').hide();
-                    $('#sidebarPanel').addClass('is-drilldown');
-                    $('#sidebar-drilldown').fadeIn(300);
-                },
-                error: function () {
-                    console.error('Failed to load ancestor chain');
-                }
-            });
-        }
-
-        // ─── Build the visual hierarchy tree ───
-        function buildHierarchyTree(ancestors, children, selectedId) {
-            function buildNested(index) {
-                var html = '';
-                if (index >= ancestors.length) {
-                    if (children && children.length > 0) {
-                        html += '<div class="children-separator" style="margin-top: 12px; margin-bottom: 4px;">';
-                        html += '  <div class="children-separator-line"></div>';
-                        html += '  <span class="children-separator-label"><i class="fa-solid fa-code-branch" style="margin-right: 4px;"></i>' + children.length + ' Child</span>';
-                        html += '  <div class="children-separator-line"></div>';
-                        html += '</div>';
-
-                        for (var c = 0; c < children.length; c++) {
-                            html += '<div class="tc-node">';
-                            html += '  <div class="tc-branch"></div>';
-                            html += '  <div class="tc-arrow-tip"></div>';
-                            html += '  <div class="tc-card-area">';
-                            html += createCardHtml(children[c], 'child', ancestors.length);
-                            html += '  </div>';
-                            html += '</div>';
-                        }
-                    } else {
-                        html += '<div style="text-align: center; font-style: italic; color: #94a3b8; margin-top: 16px; font-size: 11px;">';
-                        html += '<i class="fa-solid fa-info-circle" style="margin-right: 4px;"></i>Tidak ada child transaksi.';
-                        html += '</div>';
-                    }
-                    return html;
-                }
+        function renderChildrenRecursive(parentId, level) {
+            var children = allTxData.filter(function(x) { 
+                var pId = x.PrevStatusId !== undefined ? x.PrevStatusId : x.prevStatusId;
+                return pId === parentId; 
+            }).map(normalizeTrx);
+            
+            children.sort(function(a, b) { return a.TaskId - b.TaskId; });
+            
+            if (children.length === 0) return '';
+            
+            var html = '';
+            var isParallel = children[0] && children[0].IsParallel;
+            
+            if (isParallel) {
+                html += '<div class="tc-children-wrapper" style="padding-left: 48px; position: relative; margin-top: 0; padding-top: 32px;">';
+                var labelTxt = children.length + ' Parallel Tracks';
                 
-                var trx = ancestors[index];
-                var isSelected = (trx.TransactionId === selectedId);
-                var cardType = (index === 0) ? 'root' : (isSelected ? 'selected' : 'ancestor');
-                
-                html += '<div class="' + (index === 0 ? 'tc-root' : 'tc-node') + '">';
-                if (index > 0) {
-                    html += '  <div class="tc-branch"></div>';
-                    html += '  <div class="tc-arrow-tip"></div>';
-                }
-                html += '  <div class="tc-card-area">';
-                html += createCardHtml(trx, cardType, index);
+                html += '  <div style="position: absolute; left: 10px; top: 0; height: 16px; width: 2px; background: #94a3b8; z-index: 1;"></div>';
+                html += '  <div style="position: absolute; left: 0px; top: 16px; transform: translateY(-50%); z-index: 2;">';
+                html += '    <span class="children-separator-label" style="background: #f8faff; padding: 4px 8px; border: 1px solid #94a3b8; border-radius: 6px; font-size: 10px; font-weight: bold; color: #475569; box-shadow: 0 1px 2px rgba(0,0,0,0.05); white-space: nowrap;"><i class="fa-solid fa-code-branch" style="margin-right: 4px; color: #3b82f6;"></i>' + labelTxt + '</span>';
                 html += '  </div>';
-                
-                var inner = buildNested(index + 1);
-                if (inner) {
-                    html += '  <div class="tc-children">';
-                    html += inner;
+
+                for (var c = 0; c < children.length; c++) {
+                    var isLast = (c === children.length - 1);
+
+                    html += '  <div class="tc-node-parallel" style="position: relative; padding-top: 0px; margin-bottom: 12px;">';
+                    
+                    if (!isLast) {
+                        html += '    <div class="tc-spine-segment" style="position: absolute; left: -38px; top: -16px; bottom: -12px; width: 2px; background: #94a3b8; z-index: 1;"></div>';
+                    } else {
+                        html += '    <div class="tc-spine-segment" style="position: absolute; left: -38px; top: -16px; height: 32px; width: 2px; background: #94a3b8; z-index: 1;"></div>';
+                    }
+
+                    html += '    <div class="tc-branch-h" style="position: absolute; left: -38px; top: 16px; width: 38px; height: 2px; background: #94a3b8; z-index: 1;"></div>';
+                    html += '    <div class="tc-arrow-right" style="position: absolute; left: -2px; top: 16px; transform: translateY(-50%); width: 0; height: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 6px solid #94a3b8; z-index: 2;"></div>';
+                    
+                    html += '    <div class="tc-card-area" style="width: 100%; position: relative; z-index: 3;">';
+                    html += createCardHtml(children[c], 'child', level + 1);
+                    html += '    </div>';
+                    
+                    if (children[c].IsParentTask) {
+                        var subChildrenHtml = renderChildrenRecursive(children[c].TransactionId, level + 1);
+                        if (subChildrenHtml) {
+                            html += '<div class="inline-children-container" style="display:block; margin-top: 0px;">' + subChildrenHtml + '</div>';
+                        }
+                    }
                     html += '  </div>';
                 }
-                
                 html += '</div>';
-                return html;
+            } else {
+                html += '<div class="tc-children-wrapper" style="padding-left: 0; position: relative; margin-top: 0;">';
+
+                for (var c = 0; c < children.length; c++) {
+                    html += '  <div class="tc-node-child" style="position: relative; padding-top: 24px; margin-bottom: 12px; width: 100%;">';
+                    
+                    html += '    <div class="tc-branch-straight-v" style="position: absolute; left: 50%; top: 0px; width: 2px; height: 18px; background: #94a3b8; transform: translateX(-50%); z-index: 1;"></div>';
+                    html += '    <div class="tc-arrow-down" style="position: absolute; left: 50%; top: 18px; transform: translateX(-50%); width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid #94a3b8; z-index: 2;"></div>';
+                    
+                    html += '    <div class="tc-card-area" style="width: 100%; position: relative; z-index: 3;">';
+                    html += createCardHtml(children[c], 'child', level + 1);
+                    html += '    </div>';
+                    
+                    if (children[c].IsParentTask) {
+                        var subChildrenHtml = renderChildrenRecursive(children[c].TransactionId, level + 1);
+                        if (subChildrenHtml) {
+                            html += '<div class="inline-children-container" style="display:block; margin-top: 0px;">' + subChildrenHtml + '</div>';
+                        }
+                    }
+                    html += '  </div>';
+                }
+                html += '</div>';
             }
-            
-            $('#hierarchy-tree').html(buildNested(0));
+            return html;
         }
 
-        // ─── Handle transactionDetailLoaded from partial view ───
-        $(document).on('transactionDetailLoaded', function(e, parentData, childrenData) {
-            if ($('#sidebar-drilldown').is(':hidden')) {
-                loadAncestorTree(parentData.TransactionId);
-            }
-        });
+        function normalizeTrx(t) {
+            if (!t) return t;
+            return {
+                TransactionId: t.TransactionId !== undefined ? t.TransactionId : t.transactionId,
+                PrevStatusId: t.PrevStatusId !== undefined ? t.PrevStatusId : t.prevStatusId,
+                TaskId: t.TaskId !== undefined ? t.TaskId : t.taskId,
+                Title: t.Title !== undefined ? t.Title : t.title,
+                Description: t.Description !== undefined ? t.Description : t.description,
+                Step: t.Step !== undefined ? t.Step : t.step,
+                Times: t.Times !== undefined ? t.Times : t.times,
+                StatusTask: t.StatusTask !== undefined ? t.StatusTask : t.statusTask,
+                Comment: t.Comment !== undefined ? t.Comment : t.comment,
+                CheckInDate: t.CheckInDate !== undefined ? t.CheckInDate : t.checkInDate,
+                CompleteDate: t.CompleteDate !== undefined ? t.CompleteDate : t.completeDate,
+                UpdatedBy: t.UpdatedBy !== undefined ? t.UpdatedBy : t.updatedBy,
+                NextActionUsers: t.NextActionUsers !== undefined ? t.NextActionUsers : t.nextActionUsers,
+                IsParallel: t.IsParallel !== undefined ? t.IsParallel : t.isParallel,
+                IsParentTask: t.IsParentTask !== undefined ? t.IsParentTask : t.isParentTask
+            };
+        }
 
-        // ─── Back to root ───
-        $('#btnBackToRoot').on('click', function() {
-            $('#sidebar-drilldown').hide();
-            $('#sidebarPanel').removeClass('is-drilldown');
-            $('#sidebar-roots').fadeIn(300);
-            $('#detail-container').html(
-                '<div class="bpr-loader-overlay" id="detail-empty-state">'
-                    + '<i class="fa-regular fa-rectangle-list" style="font-size:2.8rem;color:#d1d5db;"></i>'
-                    + '<div style="color:#9ca3af;font-size:0.9rem;font-weight:500;margin-top:8px;">Pilih transaksi di panel kiri untuk melihat detail</div>'
-                    + '<div style="color:#c9d1d9;font-size:0.8rem;">Transaction detail will appear here</div>'
-                + '</div>'
-            );
-        });
 
-        // ─── Card HTML Builder ───
-        // cardType: 'root' | 'ancestor' | 'selected' | 'child'
+
         function createCardHtml(trx, cardType, level) {
             var isDone = trx.StatusTask === 0 || trx.StatusTask === "Done"; 
             var borderClass = isDone ? "border-green" : "border-orange";
+            var bgClass = isDone ? "bg-green" : "bg-orange";
             
             var checkInDate = trx.CheckInDate ? new Date(trx.CheckInDate) : null;
             var checkInStr = "-";
@@ -873,18 +996,17 @@ body {
             var comment = trx.Comment ? trx.Comment : "-";
             var nextActionUsers = trx.NextActionUsers || [];
 
-            // Card type classes — NO border color override, preserve green/orange status
             var typeClass = '';
             if (cardType === 'root') {
                 typeClass = 'is-root-parent';
             } else if (cardType === 'selected') {
-                typeClass = 'is-selected';
+                typeClass = 'active';
             } else if (cardType === 'ancestor') {
                 typeClass = 'is-ancestor';
             }
 
-            // Level chip
             var levelChip = '<span class="level-chip"><i class="fa-solid fa-layer-group" style="font-size: 7px;"></i> L' + level + '</span>';
+            var parallelChip = trx.IsParallel ? '<span class="level-chip" style="background:#e0e7ff; color:#4338ca;"><i class="fa-solid fa-code-branch" style="font-size: 7px;"></i> Parallel</span>' : '';
 
             var bottomSection = "";
             if (isDone) {
@@ -929,10 +1051,11 @@ body {
             return `
             <div class="cuc-card parent-btn ${borderClass} ${typeClass}" data-id="${trx.TransactionId}">
                 <div class="cuc-top">
+                    <div class="status-bullet ${bgClass}"></div>
                     <div class="cuc-step">${trx.Step}</div>
                     <div class="cuc-times-box">
                         <span style="font-size: 9px; color: #888; font-weight: normal;">TX-ID: ${trx.TransactionId}</span><br/>
-                        Steps : ${trx.Step} ${levelChip}<br/>
+                        Steps : ${trx.Step} ${levelChip} ${parallelChip}<br/>
                         Times : ${trx.Times}
                     </div>
                 </div>
@@ -959,6 +1082,6 @@ body {
             window.location.href = '/Home';
         }
     }
-
     </script>
+
 }

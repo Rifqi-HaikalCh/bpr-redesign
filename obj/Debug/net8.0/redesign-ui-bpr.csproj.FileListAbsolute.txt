@@ -32,3 +32,4 @@ C:\Users\rifqi.chairiansyah\Documents\Project - Rifqi Haikal\redesign-ui-bpr\red
 C:\Users\rifqi.chairiansyah\Documents\Project - Rifqi Haikal\redesign-ui-bpr\redesign-ui-bpr\obj\Debug\net8.0\redesign-ui-bpr.genruntimeconfig.cache
 C:\Users\rifqi.chairiansyah\Documents\Project - Rifqi Haikal\redesign-ui-bpr\redesign-ui-bpr\obj\Debug\net8.0\ref\redesign-ui-bpr.dll
 C:\Users\rifqi.chairiansyah\Documents\Project - Rifqi Haikal\redesign-ui-bpr\redesign-ui-bpr\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+C:\Users\rifqi.chairiansyah\Documents\Project - Rifqi Haikal\redesign-ui-bpr\redesign-ui-bpr\obj\Debug\net8.0\redesign-ui-bpr.sourcelink.json
